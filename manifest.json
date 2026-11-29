@@ -1,5 +1,5 @@
 {
-  "interface": "2.0",
+  "interface": "3.0",
   "id": "oxiguitar.tuxguitar",
   "name": "TuxGuitar",
   "version": "0.3.0",

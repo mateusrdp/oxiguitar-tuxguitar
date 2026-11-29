@@ -18,11 +18,11 @@ fn fixture(path: &str) -> Vec<u8> {
 }
 
 fn read(data: &[u8]) -> Score {
-    wire::from_wire2(oxiguitar_tuxguitar_plugin::read(data).unwrap().score).unwrap()
+    wire::from_wire(oxiguitar_tuxguitar_plugin::read(data).unwrap().score).unwrap()
 }
 
 fn write(score: &Score) -> (Vec<u8>, Vec<oxiguitar_plugin::LogEntry>) {
-    let written = oxiguitar_tuxguitar_plugin::write(&wire::to_wire2(score)).unwrap();
+    let written = oxiguitar_tuxguitar_plugin::write(&wire::to_wire(score)).unwrap();
     (written.data, written.losses)
 }
 

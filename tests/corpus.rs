@@ -28,11 +28,11 @@ fn is_tuxguitar(data: &[u8]) -> bool {
 fn read(data: &[u8], what: &str) -> Result<Score, String> {
     let read = oxiguitar_tuxguitar_plugin::read(data)
         .map_err(|e| format!("{what} doesn't read: {}", e.message))?;
-    wire::from_wire2(read.score).map_err(|e| e.to_string())
+    wire::from_wire(read.score).map_err(|e| e.to_string())
 }
 
 fn write(score: &Score, what: &str) -> Result<(Vec<u8>, usize), String> {
-    let written = oxiguitar_tuxguitar_plugin::write(&wire::to_wire2(score))
+    let written = oxiguitar_tuxguitar_plugin::write(&wire::to_wire(score))
         .map_err(|e| format!("{what} doesn't write: {}", e.message))?;
     Ok((written.data, written.losses.len()))
 }
