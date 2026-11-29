@@ -1,8 +1,8 @@
 {
-  "interface": "2.0",
+  "interface": "3.0",
   "id": "oxiguitar.tuxguitar",
   "name": "TuxGuitar",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Reads and writes TuxGuitar 2's files (.tg).",
   "authors": ["Mateus Rocha de Paula", "The OxiGuitar contributors"],
   "license": "GPL-3.0-or-later",

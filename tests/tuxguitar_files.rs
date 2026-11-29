@@ -26,7 +26,7 @@ fn fixture(name: &str) -> Vec<u8> {
 
 fn read(data: &[u8]) -> (Score, Vec<LogEntry>) {
     let read = oxiguitar_tuxguitar_plugin::read(data).unwrap();
-    (wire::from_wire2(read.score).unwrap(), read.log)
+    (wire::from_wire(read.score).unwrap(), read.log)
 }
 
 /// A TuxGuitar 2 file around `xml`, as TuxGuitar's tests make one.
