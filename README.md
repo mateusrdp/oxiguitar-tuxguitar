@@ -18,7 +18,7 @@ In plain words: TuxGuitar is a free, open-source tab editor written in Java, lon
 
 The picture is [`fixtures/oxiguitar-test.tg`](fixtures/oxiguitar-test.tg) opened in OxiGuitar: OxiGuitar's own test song saved by this plugin and read back.
 
-The file type is decided from the file's contents, never from its extension: OxiGuitar recognises a TuxGuitar 2 file as a ZIP archive holding `version.txt`. It needs OxiGuitar 0.18 or later (plugin interface 1.7).
+The file type is decided from the file's contents, never from its extension: OxiGuitar recognises a TuxGuitar 2 file as a ZIP archive holding `version.txt`. It needs OxiGuitar 0.18 or later (plugin interface 2.0).
 
 [docs/design.md](docs/design.md) says what is read and written and what is left out, and why.
 
@@ -36,7 +36,7 @@ Found a file it reads wrongly? Please [open an issue](https://github.com/mateusr
 
 ## Build and test
 
-Rust 1.99 or later from [rustup](https://rustup.rs). The plugin SDK and the score model come from OxiGuitar's repository by git (plugin interface 1.7); nothing of OxiGuitar's is on crates.io. No Rust library reads TuxGuitar's files, so the format is our own code, ported from TuxGuitar's (LGPL-2.1), on the [roxmltree](https://crates.io/crates/roxmltree), [quick-xml](https://crates.io/crates/quick-xml) and [zip](https://crates.io/crates/zip) crates.
+Rust 1.99 or later from [rustup](https://rustup.rs). The plugin SDK and the score model come from OxiGuitar's repository by git tag (`v0.24.0`); nothing of OxiGuitar's is on crates.io. No Rust library reads TuxGuitar's files, so the format is our own code, ported from TuxGuitar's (LGPL-2.1), on the [roxmltree](https://crates.io/crates/roxmltree), [quick-xml](https://crates.io/crates/quick-xml) and [zip](https://crates.io/crates/zip) crates.
 
 ```sh
 cargo test                  # the reader, the writer, and the plugin as an .oxp file
