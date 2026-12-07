@@ -8,6 +8,12 @@ the release notes.
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-07
+
+### Added
+
+- **The manifest names the manual** (mateusrdp/oxiguitar-ai#29): its new `manual` key gives the address of this plugin's manual, https://mateusrdp.github.io/oxiguitar-tuxguitar/, where OxiGuitar's AI assistant reads how to use the plugin. Older versions of OxiGuitar ignore the key. The SDK is at its tag, `v0.29.0` (plugin interface 3.3), whose manifest check knows the key; the plugin still asks for interface 3.0.
+
 ## [0.4.0] - 2026-11-29
 
 ### Changed
