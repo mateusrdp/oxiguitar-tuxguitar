@@ -1,0 +1,3033 @@
+{
+  "version": "1.0.0",
+  "project": {
+    "name": "oxiguitar-tuxguitar",
+    "languages": [
+      "json",
+      "markdown",
+      "python",
+      "rust",
+      "shell",
+      "tg",
+      "toml",
+      "unknown",
+      "xml",
+      "yaml"
+    ],
+    "frameworks": [],
+    "description": "The TuxGuitar format plugin for OxiGuitar: reads the files of TuxGuitar 2 — the free tab editor long standard on Linux — and writes them back, so a song made or changed in OxiGuitar opens in TuxGuitar. A .tg file is a ZIP holding version.txt, one line naming the format version, and content.xml, the song as XML; the binary .tg of TuxGuitar 0.7 to 1.5 is not read — TuxGuitar 2 opens those and saves them in the newer form. No Rust library reads or writes .tg, so the format code is OxiGuitar's own port of TuxGuitar's (LGPL-2.1, helge17/tuxguitar): container.rs opens the ZIP and checks the version, tg.rs fixes what the format says (the unit of time — 11,531,520 per whole note — the velocities, the harmonics, the value names), time.rs writes lengths as note values, read.rs walks content.xml into OxiGuitar's score with the defaults and meanings TuxGuitar's own reader gives, spell.rs keeps TuxGuitar's alternative enharmonic, write.rs lays the score back out as TuxGuitar writes it, and log.rs names what the file can't hold. The host recognises the file by its contents (a ZIP holding version.txt), never its extension. The tests read TuxGuitar's own test files and check them in OxiGuitar's terms, round-trip every fixture, validate what is written against TuxGuitar's schema, and fuzz both directions.",
+    "analyzedAt": "2026-12-14T17:17:37.277Z",
+    "gitCommitHash": "8b5b541aee2bc0344d03408085c9f36f7936d5d7"
+  },
+  "nodes": [
+    {
+      "id": "file:src/container.rs",
+      "name": "container.rs",
+      "type": "file",
+      "filePath": "src/container.rs",
+      "summary": "The ZIP container of a TuxGuitar 2 file: version.txt, one line naming the format version, and content.xml, the song. open reads and checks the version (major 2 is read, any minor with a note; another major or none is refused), archive writes it back, and the size caps (256 MiB of content, 1 KiB of version) keep a file claiming more from exhausting memory.",
+      "tags": [
+        "container",
+        "zip"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/container.rs:open",
+      "name": "open",
+      "type": "function",
+      "filePath": "src/container.rs",
+      "summary": "Opens a TuxGuitar file's container and checks its version: major 2 is read, any minor (a newer one, with a note, as TuxGuitar does); another major, or no version, is refused with a message naming the version. Members other than the two are ignored (TuxGuitar refuses such a file; nothing in them is read). Every member's size is capped before it is read.",
+      "tags": [
+        "container",
+        "zip",
+        "version"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/container.rs:archive",
+      "name": "archive",
+      "type": "function",
+      "filePath": "src/container.rs",
+      "summary": "Writes the file back: a ZIP holding version.txt ('TuxGuitar_file_format 2.0') and the song's content.xml, both deflated, as TuxGuitar 2 writes.",
+      "tags": [
+        "container",
+        "zip",
+        "writing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib.rs",
+      "name": "lib.rs",
+      "type": "file",
+      "filePath": "src/lib.rs",
+      "summary": "The TuxGuitar format plugin (tuxguitar.oxp, id oxiguitar.tuxguitar, #223 and #171): reads and writes TuxGuitar 2's files (.tg). No Rust library reads or writes them, so this is OxiGuitar's own code, ported from TuxGuitar's (LGPL-2.1), on the roxmltree, quick-xml and zip crates. The binary .tg of TuxGuitar 0.7 to 1.5 is not read: TuxGuitar 2 opens those and saves them in the newer form.",
+      "tags": [
+        "plugin",
+        "entry-point",
+        "tested"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/lib.rs:TuxGuitar",
+      "name": "TuxGuitar",
+      "type": "class",
+      "filePath": "src/lib.rs",
+      "summary": "The plugin the host loads: start hands back the unit, reader and writer answer for the format 'tg' only, and export_plugin! names it as the .oxp file's entry point.",
+      "tags": [
+        "plugin",
+        "host-interface"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib.rs:read",
+      "name": "read",
+      "type": "function",
+      "filePath": "src/lib.rs",
+      "summary": "Reads a TuxGuitar 2 file into OxiGuitar's score and its import log: read::read does the work, check_structure refuses a score that can't stand, and the result crosses the plugin interface as wire.",
+      "tags": [
+        "reader",
+        "entry-point"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib.rs:write",
+      "name": "write",
+      "type": "function",
+      "filePath": "src/lib.rs",
+      "summary": "Writes a score as a TuxGuitar 2 file, with what the file can't hold: write::write does the work, and the bytes and losses cross the plugin interface as wire.",
+      "tags": [
+        "writer",
+        "entry-point"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/spell.rs",
+      "name": "spell.rs",
+      "type": "file",
+      "filePath": "src/spell.rs",
+      "summary": "TuxGuitar's 'alternative enharmonic' (its TGMusicKeyUtils): a note spelled with its other name. OxiGuitar keeps a spelling only where it differs from its own (Spelling::automatic), so a note marked in TuxGuitar gets the other name of OxiGuitar's.",
+      "tags": [
+        "spelling",
+        "enharmonic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/spell.rs:alternative",
+      "name": "alternative",
+      "type": "function",
+      "filePath": "src/spell.rs",
+      "summary": "The other name of a written pitch in a key, if it has one (D, G and A have none with a single accidental): the flat of a sharp, the sharp of a flat, and for E, F, B and C the names F flat, E sharp, C flat and B sharp.",
+      "tags": [
+        "spelling",
+        "enharmonic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/tg.rs",
+      "name": "tg.rs",
+      "type": "file",
+      "filePath": "src/tg.rs",
+      "summary": "What TuxGuitar 2's file format fixes, ported from TuxGuitar's TGStream and song models (LGPL-2.1): the version line and its member names, the unit of time (11,531,520 per whole note — four times the least common multiple of a sixty-fourth and every tuplet TuxGuitar knows — so every duration it can write is a whole number of units), the velocities ppp to fff (15 to 127 in steps of 16), the harmonic table and the value names.",
+      "tags": [
+        "format",
+        "constants"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/time.rs",
+      "name": "time.rs",
+      "type": "file",
+      "filePath": "src/time.rs",
+      "summary": "Lengths as note values: what a quantised length is written as.",
+      "tags": [
+        "durations",
+        "note-values"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/time.rs:fill",
+      "name": "fill",
+      "type": "function",
+      "filePath": "src/time.rs",
+      "summary": "Durations, longest first, that together last exactly a length: for the rests and gaps a file leaves, where only the length is known. Lengths that need a tuplet (a third of a beat) get triplets, quintuplets, sextuplets or septuplets; empty when the length is zero or can't be made of at most 16 pieces.",
+      "tags": [
+        "durations",
+        "rests"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/log.rs",
+      "name": "log.rs",
+      "type": "file",
+      "filePath": "src/log.rs",
+      "summary": "What a file holds that the score can't carry (reading), or what a score holds that the file can't (writing): one entry per kind, counted, with the first place it happened, as the plugin guide asks.",
+      "tags": [
+        "logging"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/log.rs:Log",
+      "name": "Log",
+      "type": "class",
+      "filePath": "src/log.rs",
+      "summary": "A log being written: lost() for what is not in the result (Warning), note() for what was changed or approximated (Info); one entry per message and level, counted, in the order they first happened.",
+      "tags": [
+        "logging"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/log.rs:place",
+      "name": "place",
+      "type": "function",
+      "filePath": "src/log.rs",
+      "summary": "'bar 12, track 2', as places read: one-based numbers, as a person counts them.",
+      "tags": [
+        "logging",
+        "places"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/read.rs",
+      "name": "read.rs",
+      "type": "file",
+      "filePath": "src/read.rs",
+      "summary": "Reading a TuxGuitar 2 file's content.xml into OxiGuitar's score, ported from TuxGuitar's TGSongReaderImpl and TGStream (LGPL-2.1): the elements it reads, the defaults it gives what a file leaves out, and what each value means. The song's two voices per beat become OxiGuitar's first two, each beat placed at its start; note effects OxiGuitar keeps on the beat move there, and grace notes become a grace beat before their beat, as the Guitar Pro reader does. Guards (at most 4096 bars, 256 tracks) keep a file claiming more from allocating what it doesn't hold.",
+      "tags": [
+        "reader",
+        "xml"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/read.rs:Imported",
+      "name": "Imported",
+      "type": "class",
+      "filePath": "src/read.rs",
+      "summary": "What a file reads into: the score and its log.",
+      "tags": [
+        "reader"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/read.rs:read",
+      "name": "read",
+      "type": "function",
+      "filePath": "src/read.rs",
+      "summary": "Reads a TuxGuitar 2 file: opens the container (a minor newer than 2.0 is noted, not refused), parses content.xml as UTF-8 (a BOM stripped; the root must be TuxGuitarFile and a TGSong required) and hands the song to Reader.",
+      "tags": [
+        "reader",
+        "entry-point"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/read.rs:Reader",
+      "name": "Reader",
+      "type": "class",
+      "filePath": "src/read.rs",
+      "summary": "Reads one song into a score and a log: the song's texts and info, master bars (time signatures, tempos, repeats, markers, alternate endings, line breaks), and tracks — name, colour, solo, instrument and mix, tuning (a negative offset tunes strings down), capo, staff and clef (treble and bass an octave above sounding), lyrics, chord diagrams — and their bars of beats, each beat's two voices with their notes and effects, harmonics, bends, trills, tremolo picking, graces, ties, let ring, palm mute, staccato, accents, dead and ghost notes, strokes, tuplets and triplet feel, each value as TuxGuitar's reader gives it.",
+      "tags": [
+        "reader",
+        "xml"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/write.rs",
+      "name": "write.rs",
+      "type": "file",
+      "filePath": "src/write.rs",
+      "summary": "Writing OxiGuitar's score as a TuxGuitar 2 file, ported from TuxGuitar's TGSongWriterImpl (LGPL-2.1): the reverse of reading — a channel per track, a measure header per bar, and per track a measure per bar whose beats each hold two voices that start together. What the format can't hold is named in the losses before anything is written.",
+      "tags": [
+        "writer",
+        "xml"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/write.rs:write",
+      "name": "write",
+      "type": "function",
+      "filePath": "src/write.rs",
+      "summary": "Writes a score as a TuxGuitar 2 file, with what the file can't hold: the song laid out as XML, then archived into the ZIP container.",
+      "tags": [
+        "writer",
+        "entry-point"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/write.rs:Writer",
+      "name": "Writer",
+      "type": "class",
+      "filePath": "src/write.rs",
+      "summary": "Writes one score: the score, the log, where the writer is (for the losses) and the XML being built. Merges OxiGuitar's first two voices into TuxGuitar's beats by their starts (a voice with nothing at a beat's start written empty), folds grace beats into the notes of the beat after them, and puts what OxiGuitar keeps on a beat on each of its notes.",
+      "tags": [
+        "writer",
+        "xml"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "pipeline:.github/workflows/ci.yml",
+      "name": "ci.yml",
+      "type": "pipeline",
+      "filePath": ".github/workflows/ci.yml",
+      "summary": "Formatting, lint, tests and licence check: fmt, clippy and rustdoc, cargo test on six systems (Linux x86_64 and ARM64, Windows x86_64 and ARM64, macOS, plus the MSRV 1.99), cargo-deny, and the Features page check (scripts/test-all.py --features-only). The final job, ci-success, passes only if every other job passed; branch rules require it before anything merges into develop or main.",
+      "tags": [
+        "ci",
+        "github-actions",
+        "rust"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "pipeline:.github/workflows/docs.yml",
+      "name": "docs.yml",
+      "type": "pipeline",
+      "filePath": ".github/workflows/docs.yml",
+      "summary": "The manual (docs/manual/), mdBook, on GitHub Pages: on pull requests that touch it, build it, so broken links and missing pages show up before the merge; on pushes to main that touch it, and by hand, build it and publish it to https://mateusrdp.github.io/oxiguitar-tuxguitar/.",
+      "tags": [
+        "docs",
+        "mdbook",
+        "github-pages"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "pipeline:.github/workflows/fuzz.yml",
+      "name": "fuzz.yml",
+      "type": "pipeline",
+      "filePath": ".github/workflows/fuzz.yml",
+      "summary": "Fuzzes the reader and the writer (fuzz/README.md): four minutes each on a pull request that touches them, as long as asked when started by hand (at most 340 minutes per target). seeds.sh puts the repository's fixtures in each target's corpus first.",
+      "tags": [
+        "fuzz",
+        "security",
+        "github-actions"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "pipeline:.github/workflows/publish.yml",
+      "name": "publish.yml",
+      "type": "pipeline",
+      "filePath": ".github/workflows/publish.yml",
+      "summary": "Tells the package repositories when the maintainer publishes a release: oxiguitar-packages' reusable plugin-publish.yml workflow checks the release holds every file and sum, then sends the event. It needs the secret PACKAGES_TOKEN; without it nothing is sent and the run says so.",
+      "tags": [
+        "release",
+        "packaging"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "pipeline:.github/workflows/release.yml",
+      "name": "release.yml",
+      "type": "pipeline",
+      "filePath": ".github/workflows/release.yml",
+      "summary": "Test builds and releases: oxiguitar-packages' reusable plugin-release.yml workflow runs build-oxp.sh on Linux (x86_64, ARM64), Windows (x86_64 and ARM64) and macOS and makes, from the plugin file, a zip per target, a .deb and an .rpm, a per-user Windows installer, a macOS .pkg and SHA256SUMS. On a pull request and on pushes to develop or main the files stay under the run for 14 days as ~dev test builds; on a pushed v* tag a DRAFT release holds all of it, and publishing the draft starts publish.yml.",
+      "tags": [
+        "release",
+        "packaging",
+        "cross-platform"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:CHANGELOG.md",
+      "name": "CHANGELOG.md",
+      "type": "document",
+      "filePath": "CHANGELOG.md",
+      "summary": "Every version's changes, in Keep a Changelog's form: the plugin's own number, the interface it uses in manifest.json and in the release notes.",
+      "tags": [
+        "changelog",
+        "docs"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:CLAUDE.md",
+      "name": "CLAUDE.md",
+      "type": "document",
+      "filePath": "CLAUDE.md",
+      "summary": "The standing rules for agent sessions in this repository: read the prompt, work on a branch off develop, follow the OxiGuitar project's directives (claude/START-HERE.md is the source of truth for decisions), run the tests, and never run the app — the maintainer builds and runs it.",
+      "tags": [
+        "agents",
+        "rules"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:CONTRIBUTING.md",
+      "name": "CONTRIBUTING.md",
+      "type": "document",
+      "filePath": "CONTRIBUTING.md",
+      "summary": "How to help: pull requests are welcome from anyone, reviewed by the maintainer; this repository follows OxiGuitar's contributing guide (code standards, file headers, test files, design principles), and what follows is the part every pull request meets first — tests and the Features page in the same change, the changelog.",
+      "tags": [
+        "contributing",
+        "process"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:README.md",
+      "name": "README.md",
+      "type": "document",
+      "filePath": "README.md",
+      "summary": "What the plugin is: OxiGuitar opens the songs of TuxGuitar 2 — the free tab editor long standard on Linux — and saves songs TuxGuitar opens, its .tg files being a ZIP holding the song as XML. What comes across when opening and what is named when saving, the older binary form TuxGuitar 2 converts first, and how to build, test and release.",
+      "tags": [
+        "readme",
+        "docs"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:Cargo.toml",
+      "name": "Cargo.toml",
+      "type": "config",
+      "filePath": "Cargo.toml",
+      "summary": "The crate (oxiguitar-tuxguitar-plugin, GPL-3.0-or-later): the OxiGuitar SDK and score model by git at v0.29.0, roxmltree to read content.xml, quick-xml to write it and zip for the container — no Rust library reads .tg, so the format is OxiGuitar's own code ported from TuxGuitar's (LGPL-2.1); the workspace, lint and release policy.",
+      "tags": [
+        "cargo",
+        "dependencies"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:clippy.toml",
+      "name": "clippy.toml",
+      "type": "config",
+      "filePath": "clippy.toml",
+      "summary": "Clippy's policy: the minimum supported Rust version (1.99, the one rustup gives), and unwrap, expect, panic and indexing allowed in tests only — the library itself keeps them out.",
+      "tags": [
+        "clippy",
+        "lint"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:deny.toml",
+      "name": "deny.toml",
+      "type": "config",
+      "filePath": "deny.toml",
+      "summary": "cargo-deny's policy: which licences may appear (every one compatible with GPL-3.0), no known security advisories, and which sources a dependency may come from — counted over the six targets the plugin builds and ships, so dependencies no build compiles (such as libfuzzer-sys under cfg(fuzzing)) are not counted.",
+      "tags": [
+        "cargo-deny",
+        "licence",
+        "security"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:manifest.json",
+      "name": "manifest.json",
+      "type": "config",
+      "filePath": "manifest.json",
+      "summary": "The plugin's manifest, interface 3.0: id oxiguitar.tuxguitar, one format — tg (.tg), read and written — recognised by the signature the host checks without loading the plugin: a ZIP holding version.txt. Its manual key points at the published manual. It travels inside every .oxp file.",
+      "tags": [
+        "manifest",
+        "plugin-interface"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:rustfmt.toml",
+      "name": "rustfmt.toml",
+      "type": "config",
+      "filePath": "rustfmt.toml",
+      "summary": "rustfmt's style for the whole repository — edition 2024, 100 columns, field-init shorthand — so every machine formats the same.",
+      "tags": [
+        "rustfmt",
+        "style"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:build-oxp.sh",
+      "name": "build-oxp.sh",
+      "type": "file",
+      "filePath": "build-oxp.sh",
+      "summary": "Builds the plugin's release file for the system this runs on: dist/tuxguitar-VERSION-SYSTEM-ARCH.oxp, named the way OxiGuitar's plugins are. On macOS it builds both processors and joins them into one universal file. The release workflow runs it on each system.",
+      "tags": [
+        "build",
+        "packaging"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:build-oxp.sh:pack",
+      "name": "pack",
+      "type": "function",
+      "filePath": "build-oxp.sh",
+      "summary": "The .oxp file (mateusrdp/oxiguitar#347): an uncompressed tar archive holding manifest.json first, the library second as plugin.so, plugin.dll or plugin.dylib, then the ui and assets folders beside the manifest, if there are any.",
+      "tags": [
+        "build",
+        "packaging"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:build-oxp.sh:build",
+      "name": "build",
+      "type": "function",
+      "filePath": "build-oxp.sh",
+      "summary": "The release build itself: cargo rustc --locked --release --features oxp --crate-type cdylib, for one target.",
+      "tags": [
+        "build"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/manual/src/README.md",
+      "name": "README.md",
+      "type": "document",
+      "filePath": "docs/manual/src/README.md",
+      "summary": "The manual's first page: what the plugin is for — bring TuxGuitar 2 songs over, or go back and forth between the two programs — what TuxGuitar is, what comes across when opening and what is named when saving, and that it only handles files (it makes no sound).",
+      "tags": [
+        "manual",
+        "docs"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/manual/src/SUMMARY.md",
+      "name": "SUMMARY.md",
+      "type": "document",
+      "filePath": "docs/manual/src/SUMMARY.md",
+      "summary": "The manual's table of contents: the eight pages it lists, in order.",
+      "tags": [
+        "manual",
+        "docs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/manual/src/use-cases.md",
+      "name": "use-cases.md",
+      "type": "document",
+      "filePath": "docs/manual/src/use-cases.md",
+      "summary": "How to use it: check the plugin is installed (Tools → Plugins…), open a .tg (the file type is decided from its contents, never the extension), save as TuxGuitar and read what would be lost first, and read the import log in the footer.",
+      "tags": [
+        "manual",
+        "usage"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/manual/src/how-it-works.md",
+      "name": "how-it-works.md",
+      "type": "document",
+      "filePath": "docs/manual/src/how-it-works.md",
+      "summary": "Architecture and strategy: no Rust library reads TuxGuitar files, so the format code is a port of TuxGuitar's Java (LGPL-2.1) onto roxmltree, quick-xml and zip; the strategy is to match TuxGuitar's own meaning for each value (its unit of time, velocities, harmonics, bends in quarter tones, capo), tests read TuxGuitar's own test files and compare them to what TuxGuitar's tests say they hold, and what is written is checked against TuxGuitar's schema. The current limitations: TuxGuitar 2 files only, two voices, stem directions named and dropped.",
+      "tags": [
+        "manual",
+        "architecture"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/manual/src/requirements.md",
+      "name": "requirements.md",
+      "type": "document",
+      "filePath": "docs/manual/src/requirements.md",
+      "summary": "Requirements and assumptions: OxiGuitar 0.25 or later (the plugin asks for interface 3.0), Windows, macOS or Linux; the files come from TuxGuitar 2 and anyone opening what is saved uses TuxGuitar 2.0 or later.",
+      "tags": [
+        "manual",
+        "requirements"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/manual/src/install.md",
+      "name": "install.md",
+      "type": "document",
+      "filePath": "docs/manual/src/install.md",
+      "summary": "Installing: the release files per system (a zip, .deb, .rpm, Flatpak, a per-user Windows installer, a macOS .pkg, SHA256SUMS), or copying tuxguitar.oxp into the plugins folder by hand, where each system keeps them.",
+      "tags": [
+        "manual",
+        "install"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/manual/src/features.md",
+      "name": "features.md",
+      "type": "document",
+      "filePath": "docs/manual/src/features.md",
+      "summary": "Everything the plugin does, and the tests that check it, in one table: recognising TuxGuitar 2 files, reading songs as TuxGuitar means them, writing files that round-trip and validate against TuxGuitar's schema, naming what can't be written, the corpus round-trip, and through the newest OxiGuitar. The script fails when a feature names no test, or a test doesn't exist.",
+      "tags": [
+        "manual",
+        "features",
+        "testing"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/manual/src/testing.md",
+      "name": "testing.md",
+      "type": "document",
+      "filePath": "docs/manual/src/testing.md",
+      "summary": "How to run every test with one command (python3 scripts/test-all.py --corpus ...), on your own files, and how to report what fails.",
+      "tags": [
+        "manual",
+        "testing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/manual/src/credits.md",
+      "name": "credits.md",
+      "type": "document",
+      "filePath": "docs/manual/src/credits.md",
+      "summary": "Every project this plugin is built on, with its authors and licence: OxiGuitar's SDK and score model, roxmltree, quick-xml, zip, zlib-rs, serde_json (tests only), and above all the TuxGuitar project.",
+      "tags": [
+        "manual",
+        "credits"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:fuzz/Cargo.toml",
+      "name": "Cargo.toml",
+      "type": "config",
+      "filePath": "fuzz/Cargo.toml",
+      "summary": "The fuzz targets' own crate (oxiguitar-tuxguitar-fuzz): two binaries, read and write, on libfuzzer-sys and this plugin by path, in a workspace of their own so the main one never builds libFuzzer (nightly Rust, cargo-fuzz).",
+      "tags": [
+        "fuzz",
+        "cargo"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:fuzz/README.md",
+      "name": "README.md",
+      "type": "document",
+      "filePath": "fuzz/README.md",
+      "summary": "How to fuzz: two targets (read: any bytes as a TuxGuitar file, an error or a score, never a panic; write: whatever reads is written back and reads again), run with cargo-fuzz on nightly after seeds.sh copies the repository's fixtures into corpus/ — and never the private test corpus's files.",
+      "tags": [
+        "fuzz",
+        "docs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fuzz/seeds.sh",
+      "name": "seeds.sh",
+      "type": "file",
+      "filePath": "fuzz/seeds.sh",
+      "summary": "Seeds both fuzz targets with the repository's own fixtures: copies fixtures/*.tg and fixtures/tuxguitar/*.tg into corpus/read and corpus/write (which git ignores).",
+      "tags": [
+        "fuzz",
+        "script"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.gitattributes",
+      "name": ".gitattributes",
+      "type": "config",
+      "filePath": ".gitattributes",
+      "summary": "Git's line-ending policy: the fixtures are never converted (fixtures/** -text), so Windows checkouts read and compare the same bytes — the .tg files are ZIPs, not text.",
+      "tags": [
+        "git",
+        "fixtures"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.github/dependabot.yml",
+      "name": "dependabot.yml",
+      "type": "config",
+      "filePath": ".github/dependabot.yml",
+      "summary": "Weekly version updates for the Rust crates and the workflows' actions, as pull requests into develop, at most five open at a time. OxiGuitar's own crates (SDK, host, model, test kit) are left alone: they come from a git tag of OxiGuitar's repository, moved by hand with each release.",
+      "tags": [
+        "dependabot",
+        "updates",
+        "dependencies"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.github/pull_request_template.md",
+      "name": "pull_request_template.md",
+      "type": "document",
+      "filePath": ".github/pull_request_template.md",
+      "summary": "What every pull request fills in: what changed (with the issue or roadmap item linked), how to try it, and the checklist — tests added or updated, docs, CHANGELOG.md and ROADMAP.md updated, CREDITS.md for anything ported or newly depended on, no test-corpus files, no network use outside user-started downloads.",
+      "tags": [
+        "pull-request",
+        "template",
+        "process"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/design.md",
+      "name": "design.md",
+      "type": "document",
+      "filePath": "docs/design.md",
+      "summary": "The design decisions, as Mateus made them: only the latest form (TuxGuitar 2's ZIP-and-XML .tg; the binary 0.7 to 1.5 form is not read — TuxGuitar 2 opens it and saves it newer), no library — the reader and writer ported from TuxGuitar's Java (LGPL-2.1) onto roxmltree, quick-xml and zip — one plugin one format — and what is read and written value by value (channels, measure headers, tracks, beats, notes, the alternative enharmonic), what is named as lost, and the tests.",
+      "tags": [
+        "design",
+        "decisions"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:docs/manual/book.toml",
+      "name": "book.toml",
+      "type": "config",
+      "filePath": "docs/manual/book.toml",
+      "summary": "The manual's mdBook configuration: title, authors, light default theme with navy dark, search on, and the links back to the repository and to editing a page on GitHub. .github/workflows/docs.yml builds and publishes it.",
+      "tags": [
+        "mdbook",
+        "manual",
+        "configuration"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fixtures/oxiguitar-test.tg",
+      "name": "oxiguitar-test.tg",
+      "type": "file",
+      "filePath": "fixtures/oxiguitar-test.tg",
+      "summary": "OxiGuitar's own test song ('OxiGuitar Test Song'), converted to .tg by this plugin: the README's picture, the fixture the contract suite recognises, and what read_write.rs round-trips exactly, naming no losses.",
+      "tags": [
+        "fixture",
+        "round-trip"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:fixtures/tuxguitar/NOTICE",
+      "name": "NOTICE",
+      "type": "document",
+      "filePath": "fixtures/tuxguitar/NOTICE",
+      "summary": "TuxGuitar's notice for the files in this folder: copied unchanged from its repository at commit 9f2647dfc216401cc70569f1ab25ad03e18cab5b (3 Nov 2026) — 18 from TuxGuitar-lib's test resources, 2 from TuxGuitar-compat's, one each from editor-utils' and midi's — under LGPL-2.1. OxiGuitar's tests read them (tests/tuxguitar_files.rs, tests/read_write.rs), and they seed the fuzzer.",
+      "tags": [
+        "licence",
+        "fixtures",
+        "credits"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fixtures/tuxguitar/reference_20.tg",
+      "name": "reference_20.tg",
+      "type": "file",
+      "filePath": "fixtures/tuxguitar/reference_20.tg",
+      "summary": "TuxGuitar's own reference file for the 2.0 form (LGPL-2.1): three tracks — guitar, drums, bass — over 31 bars, tempo 80 changing to 100, a repeat that plays 4 times, a marker, alternate endings, and most of the note effects (tuplets, harmonics, bends, graces, trills, tremolo picking, let ring, palm mute, staccato). What TuxGuitar's tests assert of it, tests/tuxguitar_files.rs checks in OxiGuitar's terms; tests/read_write.rs round-trips it.",
+      "tags": [
+        "fixture",
+        "tuxguitar",
+        "reference"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:fixtures/tuxguitar/Untitled_20.tg",
+      "name": "Untitled_20.tg",
+      "type": "file",
+      "filePath": "fixtures/tuxguitar/Untitled_20.tg",
+      "summary": "One of TuxGuitar's own 2.x test files (LGPL-2.1): reads with an empty log, and round-trips exactly.",
+      "tags": [
+        "fixture",
+        "tuxguitar"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fixtures/tuxguitar/Untitled_extended_21.tg",
+      "name": "Untitled_extended_21.tg",
+      "type": "file",
+      "filePath": "fixtures/tuxguitar/Untitled_extended_21.tg",
+      "summary": "One of TuxGuitar's own 2.x test files, in format 2.1 (LGPL-2.1): reads with a note in the log naming the newer minor (TuxGuitar does the same); one track.",
+      "tags": [
+        "fixture",
+        "tuxguitar",
+        "version"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fixtures/tuxguitar/Untitled_extended_30.tg",
+      "name": "Untitled_extended_30.tg",
+      "type": "file",
+      "filePath": "fixtures/tuxguitar/Untitled_extended_30.tg",
+      "summary": "One of TuxGuitar's own test files, in format 3.0 (LGPL-2.1): refused — OxiGuitar reads format 2.x only, the one TuxGuitar 2 writes.",
+      "tags": [
+        "fixture",
+        "tuxguitar",
+        "refused"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fixtures/tuxguitar/Untitled_15.tg",
+      "name": "Untitled_15.tg",
+      "type": "file",
+      "filePath": "fixtures/tuxguitar/Untitled_15.tg",
+      "summary": "One of TuxGuitar's own test files of the 1.5 form (LGPL-2.1, from TuxGuitar-compat): refused — the binary 1.x .tg is not read; TuxGuitar 2 opens it and saves it in the newer form.",
+      "tags": [
+        "fixture",
+        "tuxguitar",
+        "refused"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fixtures/tuxguitar/reference_15.tg",
+      "name": "reference_15.tg",
+      "type": "file",
+      "filePath": "fixtures/tuxguitar/reference_15.tg",
+      "summary": "One of TuxGuitar's own test files of the 1.5 form (LGPL-2.1, from TuxGuitar-compat): refused — the binary 1.x .tg is not read; TuxGuitar 2 opens it and saves it in the newer form.",
+      "tags": [
+        "fixture",
+        "tuxguitar",
+        "refused"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fixtures/tuxguitar/noVersion.tg",
+      "name": "noVersion.tg",
+      "type": "file",
+      "filePath": "fixtures/tuxguitar/noVersion.tg",
+      "summary": "A TuxGuitar file with no version.txt (LGPL-2.1 fixture): refused — the version line names the format, and the manifest's signature needs it.",
+      "tags": [
+        "fixture",
+        "tuxguitar",
+        "refused"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fixtures/tuxguitar/invalidVersion.tg",
+      "name": "invalidVersion.tg",
+      "type": "file",
+      "filePath": "fixtures/tuxguitar/invalidVersion.tg",
+      "summary": "A TuxGuitar file whose version.txt is not the version line ('lsmdhmofdnmcx 2.0', LGPL-2.1 fixture): refused.",
+      "tags": [
+        "fixture",
+        "tuxguitar",
+        "refused"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fixtures/tuxguitar/notTuxGuitar.tg",
+      "name": "notTuxGuitar.tg",
+      "type": "file",
+      "filePath": "fixtures/tuxguitar/notTuxGuitar.tg",
+      "summary": "A ZIP whose content.xml root is not <TuxGuitarFile> but <DummyNode> (LGPL-2.1 fixture): refused — content.xml is not a TuxGuitar song.",
+      "tags": [
+        "fixture",
+        "tuxguitar",
+        "refused"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fixtures/tuxguitar/invalidContent.tg",
+      "name": "invalidContent.tg",
+      "type": "file",
+      "filePath": "fixtures/tuxguitar/invalidContent.tg",
+      "summary": "A TuxGuitar 2 file with an extra empty 'unexpected' member (LGPL-2.1 fixture): TuxGuitar itself refuses such a file, but nothing in the member is read, so OxiGuitar reads the song.",
+      "tags": [
+        "fixture",
+        "tuxguitar",
+        "content"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fixtures/tuxguitar/invalidContent2.tg",
+      "name": "invalidContent2.tg",
+      "type": "file",
+      "filePath": "fixtures/tuxguitar/invalidContent2.tg",
+      "summary": "A TuxGuitar 2 file with an extra empty 'unexpected' member, a second case (LGPL-2.1 fixture): TuxGuitar refuses it; OxiGuitar reads the song.",
+      "tags": [
+        "fixture",
+        "tuxguitar",
+        "content"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fixtures/tuxguitar/altRepeatLoop_20.tg",
+      "name": "altRepeatLoop_20.tg",
+      "type": "file",
+      "filePath": "fixtures/tuxguitar/altRepeatLoop_20.tg",
+      "summary": "One of TuxGuitar's own 2.x test files (LGPL-2.1): every_2x_file_reads reads it, and read_write.rs round-trips it exactly.",
+      "tags": [
+        "fixture",
+        "tuxguitar"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fixtures/tuxguitar/fix_20.tg",
+      "name": "fix_20.tg",
+      "type": "file",
+      "filePath": "fixtures/tuxguitar/fix_20.tg",
+      "summary": "One of TuxGuitar's own 2.x test files (LGPL-2.1): every_2x_file_reads reads it, and read_write.rs round-trips it exactly.",
+      "tags": [
+        "fixture",
+        "tuxguitar"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fixtures/tuxguitar/freeEditionMode_20.tg",
+      "name": "freeEditionMode_20.tg",
+      "type": "file",
+      "filePath": "fixtures/tuxguitar/freeEditionMode_20.tg",
+      "summary": "One of TuxGuitar's own 2.x test files (LGPL-2.1): every_2x_file_reads reads it, and read_write.rs round-trips it exactly.",
+      "tags": [
+        "fixture",
+        "tuxguitar"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fixtures/tuxguitar/getNextTied_20.tg",
+      "name": "getNextTied_20.tg",
+      "type": "file",
+      "filePath": "fixtures/tuxguitar/getNextTied_20.tg",
+      "summary": "One of TuxGuitar's own 2.x test files (LGPL-2.1): every_2x_file_reads reads it, and read_write.rs round-trips it exactly.",
+      "tags": [
+        "fixture",
+        "tuxguitar"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fixtures/tuxguitar/letRing_20.tg",
+      "name": "letRing_20.tg",
+      "type": "file",
+      "filePath": "fixtures/tuxguitar/letRing_20.tg",
+      "summary": "One of TuxGuitar's own 2.x test files (LGPL-2.1): every_2x_file_reads reads it, and read_write.rs round-trips it exactly.",
+      "tags": [
+        "fixture",
+        "tuxguitar"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fixtures/tuxguitar/tempo_20.tg",
+      "name": "tempo_20.tg",
+      "type": "file",
+      "filePath": "fixtures/tuxguitar/tempo_20.tg",
+      "summary": "One of TuxGuitar's own 2.x test files (LGPL-2.1): two tempos (110 and 130) and a repeat closing at bar 2; every_2x_file_reads reads it, and read_write.rs round-trips it exactly.",
+      "tags": [
+        "fixture",
+        "tuxguitar",
+        "tempo"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fixtures/tuxguitar/test_20.xml",
+      "name": "test_20.xml",
+      "type": "file",
+      "filePath": "fixtures/tuxguitar/test_20.xml",
+      "summary": "TuxGuitar's hand-written test file of the 2.0 form (LGPL-2.1), holding every element its tests exercise: the tests wrap it in a version.txt + content.xml ZIP, then check what TuxGuitar's TestFileFormat20.java asserts of it — song info, four master bars (3/8, tempo 110, a repeat, endings, a marker, a tempo change, triplet feel, a flat key), and two tracks with most of the note effects, what TuxGuitar leaves out (strings 4 to 6, stem directions) named in the log.",
+      "tags": [
+        "fixture",
+        "tuxguitar",
+        "reference"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:fixtures/tuxguitar/test_midi_20.tg",
+      "name": "test_midi_20.tg",
+      "type": "file",
+      "filePath": "fixtures/tuxguitar/test_midi_20.tg",
+      "summary": "One of TuxGuitar's own 2.x test files, from its MIDI import tests (LGPL-2.1): every_2x_file_reads reads it, and read_write.rs round-trips it exactly.",
+      "tags": [
+        "fixture",
+        "tuxguitar",
+        "midi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fixtures/tuxguitar/tiedNotes_20.tg",
+      "name": "tiedNotes_20.tg",
+      "type": "file",
+      "filePath": "fixtures/tuxguitar/tiedNotes_20.tg",
+      "summary": "One of TuxGuitar's own 2.x test files, from its editor-utils tests (LGPL-2.1): every_2x_file_reads reads it, and read_write.rs round-trips it exactly.",
+      "tags": [
+        "fixture",
+        "tuxguitar"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fixtures/tuxguitar/track_pitch_20.tg",
+      "name": "track_pitch_20.tg",
+      "type": "file",
+      "filePath": "fixtures/tuxguitar/track_pitch_20.tg",
+      "summary": "One of TuxGuitar's own 2.x test files (LGPL-2.1): a 16-string track, three beats and no notes; its content.xml carries the legacy TGVersion (1.6) but its version.txt is 2.0, which is what decides. every_2x_file_reads reads it, and read_write.rs round-trips it exactly.",
+      "tags": [
+        "fixture",
+        "tuxguitar"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fixtures/tuxguitar/tuxguitar_20.xsd",
+      "name": "tuxguitar_20.xsd",
+      "type": "file",
+      "filePath": "fixtures/tuxguitar/tuxguitar_20.xsd",
+      "summary": "TuxGuitar's schema of the 2.0 format (LGPL-2.1): what the writer's output is validated against, with xmllint where it is installed (the test skips where it isn't).",
+      "tags": [
+        "fixture",
+        "schema",
+        "tuxguitar"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fuzz/fuzz_targets/read.rs",
+      "name": "read.rs",
+      "type": "file",
+      "filePath": "fuzz/fuzz_targets/read.rs",
+      "summary": "The read fuzz target: any bytes as a TuxGuitar file — an error or a score, never a panic, a hang or an allocation of what the file claims.",
+      "tags": [
+        "fuzz",
+        "reader"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:fuzz/fuzz_targets/write.rs",
+      "name": "write.rs",
+      "type": "file",
+      "filePath": "fuzz/fuzz_targets/write.rs",
+      "summary": "The write fuzz target: whatever a file reads into is written back, and what was written reads again.",
+      "tags": [
+        "fuzz",
+        "writer"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scripts/test-all.py",
+      "type": "file",
+      "name": "test-all.py",
+      "filePath": "scripts/test-all.py",
+      "summary": "Runs every test of the repository with one command, on your own corpus: cargo test over the whole workspace with a progress bar, the plugin against the newest release of OxiGuitar (fetched into a shared cache, built, checked with oxiguitar-plugin-test, and corpus files converted through oxiguitar-cli), the extra stages tests/suite.json names, and a check that every feature on the manual's Features page has a test. Writes summary.md, test-all.log and corpus-*.json to target/test-all/<time>/; exit 0 passed, 1 failed, 2 could not start. The same file in every OxiGuitar repository.",
+      "tags": [
+        "testing",
+        "python",
+        "ci",
+        "corpus"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Python 3.8+, standard library only; long-running commands are streamed line by line into the log while a progress bar redraws on the terminal."
+    },
+    {
+      "id": "file:scripts/apt-install.sh",
+      "type": "file",
+      "name": "apt-install.sh",
+      "filePath": "scripts/apt-install.sh",
+      "summary": "Installs packages on a GitHub Actions Ubuntu runner without letting a bad mirror fail the job: apt is never stopped for being slow, only for being stuck — its download folders are watched and it is stopped and retried when they stop growing, each retry moves the used mirror to the back of the list, and what a try downloaded stays in apt's cache. The same file in every OxiGuitar repository.",
+      "tags": [
+        "ci",
+        "shell",
+        "apt",
+        "infrastructure"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:scripts/test-all.py:Cargo",
+      "type": "class",
+      "name": "Cargo",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        312,
+        469
+      ],
+      "summary": "Drives cargo for the Rust half of the run: builds every test binary with cargo test --no-run (learning which package and target each one is from the JSON compiler-artifact messages), lists the tests that would run and the ignored ones, then runs them with --no-fail-fast, parsing results, failure output and crashes as they stream.",
+      "tags": [
+        "cargo",
+        "testing",
+        "rust"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:scripts/test-all.py:Out",
+      "type": "class",
+      "name": "Out",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        69,
+        136
+      ],
+      "summary": "The terminal and the log file: every line goes to both, with colour and a redrawn progress bar on a real terminal (or a line every 30 s otherwise), a lock so streamed output from threads stays intact, and ANSI sequences turned on for Windows consoles.",
+      "tags": [
+        "output",
+        "logging",
+        "progress-bar"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/apt-install.sh:rotate_mirrors",
+      "type": "function",
+      "name": "rotate_mirrors",
+      "filePath": "scripts/apt-install.sh",
+      "lineRange": [
+        95,
+        124
+      ],
+      "summary": "Moves the mirror with the best priority to the back of /etc/apt/apt-mirrors.txt and renumbers the list, so the next try fetches from a different mirror; mirrors without a priority count as last, as apt does.",
+      "tags": [
+        "apt",
+        "mirrors",
+        "ci"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/apt-install.sh:watched_apt",
+      "type": "function",
+      "name": "watched_apt",
+      "filePath": "scripts/apt-install.sh",
+      "lineRange": [
+        66,
+        91
+      ],
+      "summary": "Runs apt-get in the background while watching the bytes in its download folders: returns apt's status when it finishes, or 124 after killing it when nothing has downloaded for STALL seconds (default 120).",
+      "tags": [
+        "apt",
+        "watchdog",
+        "ci"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:build_plugin_files",
+      "type": "function",
+      "name": "build_plugin_files",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        773,
+        799
+      ],
+      "summary": "Builds this repository's plugins as .oxp files for this system (or the bare library for an older core that reads it), packing each with pack_plugin.",
+      "tags": [
+        "build",
+        "plugin",
+        "oxp"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:cache_dir",
+      "type": "function",
+      "name": "cache_dir",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        686,
+        697
+      ],
+      "summary": "Where fetched releases of the core are kept between runs, shared by every OxiGuitar repository on the machine (~/.cache/oxiguitar-test-all, the macOS and Windows cache folders, or OXIGUITAR_TEST_CACHE).",
+      "tags": [
+        "cache",
+        "platform",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:cargo_with_progress",
+      "type": "function",
+      "name": "cargo_with_progress",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        668,
+        683
+      ],
+      "summary": "Runs a cargo command with --message-format=json-render-diagnostics, counting compiler-artifact messages to drive a progress bar.",
+      "tags": [
+        "cargo",
+        "progress-bar",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:check_features",
+      "type": "function",
+      "name": "check_features",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        589,
+        619
+      ],
+      "summary": "Checks every feature on the Features page names at least one test and every test it names exists; tokens may be system-qualified (linux:...) or name a stage:, and tests for other systems are listed separately, not as problems.",
+      "tags": [
+        "features",
+        "validation",
+        "testing"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:corpus_through_core",
+      "type": "function",
+      "name": "corpus_through_core",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        880,
+        971
+      ],
+      "summary": "The big corpus stage: every corpus file through the newest core's oxiguitar-cli in a scratch OXIGUITAR_HOME — detected, read with info, then converted to each of our formats and read back twice more, the third trip changing nothing the second wrote; writes corpus-through-core.json with a failure per file (size, SHA-256, last error lines).",
+      "tags": [
+        "corpus",
+        "conversion",
+        "testing",
+        "cli"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:scripts/test-all.py:describe_corpus",
+      "type": "function",
+      "name": "describe_corpus",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        262,
+        280
+      ],
+      "summary": "Walks the corpus folder recursively and logs every file's path, size and SHA-256 (skipping hashes above 64 MB), returning totals by extension for the summary.",
+      "tags": [
+        "corpus",
+        "hashing",
+        "reporting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:env_info",
+      "type": "function",
+      "name": "env_info",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        977,
+        1013
+      ],
+      "summary": "The environment block of the summary: runner version, repository, date, system, python, rustc, cargo, git commit, branch and dirty state, options, set OXIGUITAR_* variables, and corpus totals.",
+      "tags": [
+        "reporting",
+        "environment",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:fetch_readers",
+      "type": "function",
+      "name": "fetch_readers",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        863,
+        877
+      ],
+      "summary": "Downloads the newest releases of other format plugins through the core release's own scripts/released-plugins.sh, so files of their formats can be written in ours.",
+      "tags": [
+        "readers",
+        "download",
+        "corpus"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:info_text",
+      "type": "function",
+      "name": "info_text",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        830,
+        848
+      ],
+      "summary": "oxiguitar-cli info --bars on a score file: the score's structure bar by bar, with the file's own name replaced by FILE and the import log left out, so two readings of the same file compare equal.",
+      "tags": [
+        "cli",
+        "comparison",
+        "corpus"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:latest_core_tag",
+      "type": "function",
+      "name": "latest_core_tag",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        629,
+        651
+      ],
+      "summary": "The tag of the newest published release of OxiGuitar (pre-releases count, until v1.0): GitHub's releases API first, falling back to git ls-remote when the API does not answer.",
+      "tags": [
+        "github",
+        "releases",
+        "network"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        1159,
+        1385
+      ],
+      "summary": "The entry point: parses options, loads suite.json, sets up the corpus and environment, skips everything for a plugin of another system, then runs the setup steps, the cargo build, list and run, the plugin stages (core, plugin files, contract, corpus through the core), suite.json's extra stages, the features-page check, and writes the summary; returns 0 passed, 1 failed, 2 could not start.",
+      "tags": [
+        "entry-point",
+        "orchestration",
+        "testing"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:scripts/test-all.py:pack_plugin",
+      "type": "function",
+      "name": "pack_plugin",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        749,
+        770
+      ],
+      "summary": "Writes a plugin .oxp file: an uncompressed ustar tar of the manifest as manifest.json, the built library as plugin.so, plugin.dll or plugin.dylib, then the ui and assets folders in name order — the file format OxiGuitar 0.23 and later read.",
+      "tags": [
+        "packaging",
+        "tar",
+        "oxp"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:parse_features",
+      "type": "function",
+      "name": "parse_features",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        558,
+        579
+      ],
+      "summary": "Reads the manual's Features page tables into (feature, [test ids]) rows, taking the test names from the Tests column's backticked tokens.",
+      "tags": [
+        "features",
+        "parsing",
+        "documentation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:plugin_names",
+      "type": "function",
+      "name": "plugin_names",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        851,
+        860
+      ],
+      "summary": "The names this repository's plugin manifests give (what oxiguitar-cli detect prints), read from each manifest.",
+      "tags": [
+        "plugin",
+        "manifest",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:prepare_core",
+      "type": "function",
+      "name": "prepare_core",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        700,
+        735
+      ],
+      "summary": "A checkout of the core — the newest release into the shared cache, or the --core DIR the user gives — with oxiguitar-cli and oxiguitar-plugin-test built; returns None with a note when it cannot be had (no network, or the core does not build here).",
+      "tags": [
+        "core",
+        "build",
+        "cache"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:run_capture",
+      "type": "function",
+      "name": "run_capture",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        151,
+        164
+      ],
+      "summary": "Runs a short command and returns (exit status, output), never raising: 127 when the program is not found, 124 on timeout, 126 on other OS errors. Resolves the program along PATH first, so Windows does not pick up System32's bash before Git's.",
+      "tags": [
+        "subprocess",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:run_contract",
+      "type": "function",
+      "name": "run_contract",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        802,
+        827
+      ],
+      "summary": "Runs the newest core's oxiguitar-plugin-test checker on each built plugin file, with the plugins they need beside them (--with), collecting FAIL lines; skipped when the checker cannot load them.",
+      "tags": [
+        "contract",
+        "testing",
+        "plugin"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:run_setup",
+      "type": "function",
+      "name": "run_setup",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        523,
+        549
+      ],
+      "summary": "Runs a setup step from suite.json before the build: fetches or builds something the tests need, and with env_from_stdout turns the step's last printed line into an environment variable for everything after it.",
+      "tags": [
+        "testing",
+        "setup",
+        "suite"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:run_stage",
+      "type": "function",
+      "name": "run_stage",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        475,
+        520
+      ],
+      "summary": "Runs one command from suite.json's stages: skipped when it is for another system, needs a missing tool, or its ready check fails; an advisory stage (a speed budget) that fails is reported but does not fail the run.",
+      "tags": [
+        "testing",
+        "stages",
+        "suite"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:stream",
+      "type": "function",
+      "name": "stream",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        167,
+        183
+      ],
+      "summary": "Runs a long command, sending every output line to the log and to a callback as it arrives, and returns its exit status (127 when the program is missing).",
+      "tags": [
+        "subprocess",
+        "streaming",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:tail",
+      "type": "function",
+      "name": "tail",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        1027,
+        1044
+      ],
+      "summary": "The lines worth reading of a failure: backtraces left out (they are in the log), head and tail kept when there are too many.",
+      "tags": [
+        "reporting",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:this_os",
+      "type": "function",
+      "name": "this_os",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        209,
+        218
+      ],
+      "summary": "The OS the tests are built for and run on — linux, macos or windows — read from the Rust host triple, falling back to platform.system().",
+      "tags": [
+        "platform",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:write_summary",
+      "type": "function",
+      "name": "write_summary",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        1047,
+        1153
+      ],
+      "summary": "Writes target/test-all/<time>/summary.md: the result line, environment table, stage table, failure details, contract failures, per-corpus-test tables with failing files and their hashes, the features-page check, and the 'Reporting a problem' steps; returns whether everything passed.",
+      "tags": [
+        "reporting",
+        "summary",
+        "documentation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:scripts/apt-install.sh:downloaded",
+      "name": "downloaded",
+      "type": "function",
+      "filePath": "scripts/apt-install.sh",
+      "summary": "Bytes in apt's download folders, partial files included — what watched_apt measures to tell whether apt is still downloading or has stalled.",
+      "tags": [
+        "shell",
+        "apt",
+        "helper"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/contract.rs",
+      "name": "contract.rs",
+      "type": "file",
+      "filePath": "tests/contract.rs",
+      "summary": "The contract suite: builds this crate as an .oxp file and checks it through OxiGuitar's own plugin host, as the app would load it — and that the manifest's signature recognises TuxGuitar 2 files only (the fixtures it reads; the 1.5 form and a ZIP without version.txt are not claimed). cargo test runs it with the rest.",
+      "tags": [
+        "contract",
+        "testing",
+        "plugin-host"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/corpus.rs",
+      "name": "corpus.rs",
+      "type": "file",
+      "filePath": "tests/corpus.rs",
+      "summary": "The corpus test: every TuxGuitar 2 file in the corpus (OXIGUITAR_CORPUS, or corpus/files/; never committed), recognised by its contents as the manifest's signature does (a ZIP holding version.txt), reads, writes and reads back: exact from the first trip where the writer names no losses, stable from the second otherwise. Any other file is left alone; with no corpus it checks nothing unless OXIGUITAR_CORPUS_REQUIRED is set.",
+      "tags": [
+        "corpus",
+        "testing",
+        "round-trip"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/read_write.rs",
+      "name": "read_write.rs",
+      "type": "file",
+      "filePath": "tests/read_write.rs",
+      "summary": "Reading each TuxGuitar 2 file of the repository's fixtures, writing it back and reading it again (exact where the writer names no losses), reading OxiGuitar's own fixture, and checking what is written validates against TuxGuitar's schema with xmllint where it is installed.",
+      "tags": [
+        "round-trip",
+        "testing",
+        "reader",
+        "writer"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/tuxguitar_files.rs",
+      "name": "tuxguitar_files.rs",
+      "type": "file",
+      "filePath": "tests/tuxguitar_files.rs",
+      "summary": "TuxGuitar's own test files, checked in OxiGuitar's terms: what TuxGuitar's TestFileFormat20.java asserts of test_20.xml (hand-written, every element) and reference_20.tg; that the files TuxGuitar refuses (format 3.0, no version, an invalid version line, a foreign root, the 1.5 form) are refused; that a newer minor reads with a note; and that every other 2.x file reads.",
+      "tags": [
+        "testing",
+        "fixtures",
+        "reader"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/support/corpus.rs",
+      "name": "corpus.rs",
+      "type": "file",
+      "filePath": "tests/support/corpus.rs",
+      "summary": "The test corpus support, included with #[path]: finds the corpus (OXIGUITAR_CORPUS, or corpus/files/), walks it recursively, takes the files a test understands and skips the rest, checks every file even after one fails, and writes corpus-NAME.json for the runner's summary when OXIGUITAR_TEST_REPORT_DIR is set. The same file is in every OxiGuitar repository.",
+      "tags": [
+        "corpus",
+        "testing",
+        "support"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:tests/suite.json",
+      "name": "suite.json",
+      "type": "config",
+      "filePath": "tests/suite.json",
+      "summary": "What scripts/test-all.py runs for this repository: the tuxguitar plugin (package oxiguitar-tuxguitar-plugin, library oxiguitar_tuxguitar_plugin), and the corpus stage — .tg files through the newest core, written back as tg, read by the guitarpro plugin too.",
+      "tags": [
+        "testing",
+        "suite",
+        "configuration"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "type": "contains",
+      "source": "file:src/container.rs",
+      "target": "function:src/container.rs:open",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "contains",
+      "source": "file:src/container.rs",
+      "target": "function:src/container.rs:archive",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "contains",
+      "source": "file:src/lib.rs",
+      "target": "class:src/lib.rs:TuxGuitar",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "contains",
+      "source": "file:src/lib.rs",
+      "target": "function:src/lib.rs:read",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "contains",
+      "source": "file:src/lib.rs",
+      "target": "function:src/lib.rs:write",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "contains",
+      "source": "file:src/spell.rs",
+      "target": "function:src/spell.rs:alternative",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "contains",
+      "source": "file:src/time.rs",
+      "target": "function:src/time.rs:fill",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "contains",
+      "source": "file:src/log.rs",
+      "target": "class:src/log.rs:Log",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "contains",
+      "source": "file:src/log.rs",
+      "target": "function:src/log.rs:place",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "contains",
+      "source": "file:src/read.rs",
+      "target": "class:src/read.rs:Imported",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "contains",
+      "source": "file:src/read.rs",
+      "target": "function:src/read.rs:read",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "contains",
+      "source": "file:src/read.rs",
+      "target": "class:src/read.rs:Reader",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "contains",
+      "source": "file:src/write.rs",
+      "target": "function:src/write.rs:write",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "contains",
+      "source": "file:src/write.rs",
+      "target": "class:src/write.rs:Writer",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "contains",
+      "source": "file:build-oxp.sh",
+      "target": "function:build-oxp.sh:pack",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "contains",
+      "source": "file:build-oxp.sh",
+      "target": "function:build-oxp.sh:build",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:scripts/apt-install.sh",
+      "target": "function:scripts/apt-install.sh:rotate_mirrors",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/apt-install.sh",
+      "target": "function:scripts/apt-install.sh:watched_apt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "class:scripts/test-all.py:Cargo",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "class:scripts/test-all.py:Out",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:build_plugin_files",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:cache_dir",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:cargo_with_progress",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:check_features",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:corpus_through_core",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:describe_corpus",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:env_info",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:fetch_readers",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:info_text",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:latest_core_tag",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:pack_plugin",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:parse_features",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:plugin_names",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:prepare_core",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:run_capture",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:run_contract",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:run_setup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:run_stage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:stream",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:tail",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:this_os",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:write_summary",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/apt-install.sh",
+      "target": "function:scripts/apt-install.sh:downloaded",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "pipeline:.github/workflows/ci.yml",
+      "target": "file:scripts/apt-install.sh",
+      "type": "depends_on",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "pipeline:.github/workflows/ci.yml",
+      "target": "file:scripts/test-all.py",
+      "type": "depends_on",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "config:tests/suite.json",
+      "target": "file:scripts/test-all.py",
+      "type": "configures",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "document:CONTRIBUTING.md",
+      "target": "file:scripts/test-all.py",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "file:scripts/test-all.py",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:scripts/test-all.py",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:docs/manual/src/testing.md",
+      "target": "file:scripts/test-all.py",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "file:scripts/test-all.py",
+      "type": "references",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "depends_on",
+      "source": "pipeline:.github/workflows/docs.yml",
+      "target": "config:docs/manual/book.toml",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "type": "depends_on",
+      "source": "pipeline:.github/workflows/release.yml",
+      "target": "file:build-oxp.sh",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "type": "depends_on",
+      "source": "pipeline:.github/workflows/fuzz.yml",
+      "target": "file:fuzz/seeds.sh",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "type": "depends_on",
+      "source": "pipeline:.github/workflows/fuzz.yml",
+      "target": "config:fuzz/Cargo.toml",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "type": "configures",
+      "source": "config:Cargo.toml",
+      "target": "file:src/lib.rs",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "type": "configures",
+      "source": "config:clippy.toml",
+      "target": "file:src/lib.rs",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "type": "configures",
+      "source": "config:manifest.json",
+      "target": "file:src/lib.rs",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "type": "configures",
+      "source": "config:rustfmt.toml",
+      "target": "file:src/lib.rs",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "type": "configures",
+      "source": "config:deny.toml",
+      "target": "config:Cargo.toml",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "type": "configures",
+      "source": "config:.github/dependabot.yml",
+      "target": "config:Cargo.toml",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "type": "documents",
+      "source": "document:README.md",
+      "target": "file:src/lib.rs",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "type": "documents",
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:src/container.rs",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "type": "documents",
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:src/lib.rs",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "type": "documents",
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:src/spell.rs",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "type": "documents",
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:src/tg.rs",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "type": "documents",
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:src/time.rs",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "type": "documents",
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:src/log.rs",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "type": "documents",
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:src/read.rs",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "type": "documents",
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:src/write.rs",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "type": "documents",
+      "source": "document:docs/design.md",
+      "target": "file:src/read.rs",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "type": "documents",
+      "source": "document:docs/design.md",
+      "target": "file:src/write.rs",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "type": "documents",
+      "source": "document:docs/design.md",
+      "target": "file:src/spell.rs",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "type": "documents",
+      "source": "document:docs/design.md",
+      "target": "file:src/log.rs",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "type": "documents",
+      "source": "document:docs/design.md",
+      "target": "file:src/container.rs",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "type": "documents",
+      "source": "document:docs/design.md",
+      "target": "file:src/tg.rs",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "type": "documents",
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "file:src/lib.rs",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "type": "documents",
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "file:src/read.rs",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "type": "documents",
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "file:src/write.rs",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "type": "documents",
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "file:src/container.rs",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "document:CLAUDE.md",
+      "target": "config:Cargo.toml",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "document:CLAUDE.md",
+      "target": "pipeline:.github/workflows/ci.yml",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "document:.github/pull_request_template.md",
+      "target": "document:CHANGELOG.md",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "document:fuzz/README.md",
+      "target": "file:fuzz/fuzz_targets/read.rs",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "document:fuzz/README.md",
+      "target": "file:fuzz/fuzz_targets/write.rs",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "document:docs/manual/src/README.md",
+      "target": "document:docs/manual/src/use-cases.md",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/README.md",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/use-cases.md",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/how-it-works.md",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/requirements.md",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/install.md",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/features.md",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/testing.md",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/credits.md",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "document:fixtures/tuxguitar/NOTICE",
+      "target": "file:tests/tuxguitar_files.rs",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "document:fixtures/tuxguitar/NOTICE",
+      "target": "file:tests/read_write.rs",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "tested_by",
+      "source": "file:src/lib.rs",
+      "target": "file:tests/contract.rs",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "type": "tested_by",
+      "source": "file:src/lib.rs",
+      "target": "file:tests/corpus.rs",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "type": "tested_by",
+      "source": "file:src/lib.rs",
+      "target": "file:tests/read_write.rs",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "type": "tested_by",
+      "source": "file:src/lib.rs",
+      "target": "file:tests/tuxguitar_files.rs",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "type": "exports",
+      "source": "file:src/container.rs",
+      "target": "function:src/container.rs:open",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "type": "exports",
+      "source": "file:src/container.rs",
+      "target": "function:src/container.rs:archive",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "type": "exports",
+      "source": "file:src/lib.rs",
+      "target": "class:src/lib.rs:TuxGuitar",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "type": "exports",
+      "source": "file:src/lib.rs",
+      "target": "function:src/lib.rs:read",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "type": "exports",
+      "source": "file:src/lib.rs",
+      "target": "function:src/lib.rs:write",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "type": "exports",
+      "source": "file:src/spell.rs",
+      "target": "function:src/spell.rs:alternative",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "type": "exports",
+      "source": "file:src/time.rs",
+      "target": "function:src/time.rs:fill",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "type": "exports",
+      "source": "file:src/log.rs",
+      "target": "class:src/log.rs:Log",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "type": "exports",
+      "source": "file:src/log.rs",
+      "target": "function:src/log.rs:place",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "type": "exports",
+      "source": "file:src/read.rs",
+      "target": "class:src/read.rs:Imported",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "type": "exports",
+      "source": "file:src/read.rs",
+      "target": "function:src/read.rs:read",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "type": "exports",
+      "source": "file:src/read.rs",
+      "target": "class:src/read.rs:Reader",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "type": "exports",
+      "source": "file:src/write.rs",
+      "target": "function:src/write.rs:write",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "type": "exports",
+      "source": "file:src/write.rs",
+      "target": "class:src/write.rs:Writer",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/tuxguitar_files.rs",
+      "target": "file:fixtures/tuxguitar/test_20.xml",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/tuxguitar_files.rs",
+      "target": "file:fixtures/tuxguitar/reference_20.tg",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/tuxguitar_files.rs",
+      "target": "file:fixtures/tuxguitar/Untitled_20.tg",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/tuxguitar_files.rs",
+      "target": "file:fixtures/tuxguitar/Untitled_extended_21.tg",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/tuxguitar_files.rs",
+      "target": "file:fixtures/tuxguitar/Untitled_extended_30.tg",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/tuxguitar_files.rs",
+      "target": "file:fixtures/tuxguitar/Untitled_15.tg",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/tuxguitar_files.rs",
+      "target": "file:fixtures/tuxguitar/reference_15.tg",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/tuxguitar_files.rs",
+      "target": "file:fixtures/tuxguitar/noVersion.tg",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/tuxguitar_files.rs",
+      "target": "file:fixtures/tuxguitar/invalidVersion.tg",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/tuxguitar_files.rs",
+      "target": "file:fixtures/tuxguitar/notTuxGuitar.tg",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/tuxguitar_files.rs",
+      "target": "file:fixtures/tuxguitar/altRepeatLoop_20.tg",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/tuxguitar_files.rs",
+      "target": "file:fixtures/tuxguitar/fix_20.tg",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/tuxguitar_files.rs",
+      "target": "file:fixtures/tuxguitar/freeEditionMode_20.tg",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/tuxguitar_files.rs",
+      "target": "file:fixtures/tuxguitar/getNextTied_20.tg",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/tuxguitar_files.rs",
+      "target": "file:fixtures/tuxguitar/letRing_20.tg",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/tuxguitar_files.rs",
+      "target": "file:fixtures/tuxguitar/tempo_20.tg",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/tuxguitar_files.rs",
+      "target": "file:fixtures/tuxguitar/test_midi_20.tg",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/tuxguitar_files.rs",
+      "target": "file:fixtures/tuxguitar/tiedNotes_20.tg",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/tuxguitar_files.rs",
+      "target": "file:fixtures/tuxguitar/track_pitch_20.tg",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/tuxguitar_files.rs",
+      "target": "file:fixtures/tuxguitar/invalidContent.tg",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/tuxguitar_files.rs",
+      "target": "file:fixtures/tuxguitar/invalidContent2.tg",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/read_write.rs",
+      "target": "file:fixtures/tuxguitar/reference_20.tg",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/read_write.rs",
+      "target": "file:fixtures/tuxguitar/Untitled_20.tg",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/read_write.rs",
+      "target": "file:fixtures/tuxguitar/altRepeatLoop_20.tg",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/read_write.rs",
+      "target": "file:fixtures/tuxguitar/fix_20.tg",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/read_write.rs",
+      "target": "file:fixtures/tuxguitar/freeEditionMode_20.tg",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/read_write.rs",
+      "target": "file:fixtures/tuxguitar/getNextTied_20.tg",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/read_write.rs",
+      "target": "file:fixtures/tuxguitar/letRing_20.tg",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/read_write.rs",
+      "target": "file:fixtures/tuxguitar/tempo_20.tg",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/read_write.rs",
+      "target": "file:fixtures/tuxguitar/test_midi_20.tg",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/read_write.rs",
+      "target": "file:fixtures/tuxguitar/tiedNotes_20.tg",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/read_write.rs",
+      "target": "file:fixtures/tuxguitar/track_pitch_20.tg",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/read_write.rs",
+      "target": "file:fixtures/oxiguitar-test.tg",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/read_write.rs",
+      "target": "file:fixtures/tuxguitar/tuxguitar_20.xsd",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/contract.rs",
+      "target": "file:fixtures/oxiguitar-test.tg",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/contract.rs",
+      "target": "file:fixtures/tuxguitar/reference_20.tg",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/contract.rs",
+      "target": "file:fixtures/tuxguitar/reference_15.tg",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/contract.rs",
+      "target": "file:fixtures/tuxguitar/noVersion.tg",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/contract.rs",
+      "target": "config:manifest.json",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/corpus.rs",
+      "target": "file:fixtures/oxiguitar-test.tg",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "type": "references",
+      "source": "file:tests/corpus.rs",
+      "target": "file:tests/support/corpus.rs",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/container.rs",
+      "target": "file:src/tg.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/container.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/log.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/read.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/spell.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/tg.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/time.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/write.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/read.rs",
+      "target": "file:src/log.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/write.rs",
+      "target": "file:src/log.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/write.rs",
+      "target": "file:src/read.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer:the-tg-file",
+      "name": "The TuxGuitar File",
+      "description": "What a .tg file is and what the format fixes: container.rs opens and writes the ZIP (version.txt, content.xml, the size caps), tg.rs holds the constants ported from TuxGuitar's TGStream and song models, time.rs writes lengths as note values and fills gaps with rests.",
+      "nodeIds": [
+        "file:src/container.rs",
+        "file:src/tg.rs",
+        "file:src/time.rs"
+      ]
+    },
+    {
+      "id": "layer:reading-and-writing",
+      "name": "Reading and Writing",
+      "description": "The format code itself: lib.rs is the plugin the host loads, read.rs and write.rs port TuxGuitar's reader and writer onto roxmltree, quick-xml and zip, log.rs counts what is lost, spell.rs keeps TuxGuitar's alternative enharmonic.",
+      "nodeIds": [
+        "file:src/lib.rs",
+        "file:src/read.rs",
+        "file:src/write.rs",
+        "file:src/log.rs",
+        "file:src/spell.rs"
+      ]
+    },
+    {
+      "id": "layer:plugin-interface",
+      "name": "Plugin Interface",
+      "description": "How the plugin presents itself to OxiGuitar: manifest.json (id, format tg, the signature the host checks without loading the plugin) and build-oxp.sh, which packs the .oxp file for the system it runs on.",
+      "nodeIds": [
+        "config:manifest.json",
+        "file:build-oxp.sh"
+      ]
+    },
+    {
+      "id": "layer:fixtures",
+      "name": "Fixtures",
+      "description": "The test files: TuxGuitar's own 2.x files and refused forms (LGPL-2.1, copied unchanged at commit 9f2647d, per NOTICE), its hand-written test_20.xml holding every element, its schema, and OxiGuitar's own test song converted to .tg.",
+      "nodeIds": [
+        "file:fixtures/oxiguitar-test.tg",
+        "document:fixtures/tuxguitar/NOTICE",
+        "file:fixtures/tuxguitar/test_20.xml",
+        "file:fixtures/tuxguitar/reference_20.tg",
+        "file:fixtures/tuxguitar/Untitled_20.tg",
+        "file:fixtures/tuxguitar/Untitled_extended_21.tg",
+        "file:fixtures/tuxguitar/Untitled_extended_30.tg",
+        "file:fixtures/tuxguitar/Untitled_15.tg",
+        "file:fixtures/tuxguitar/reference_15.tg",
+        "file:fixtures/tuxguitar/noVersion.tg",
+        "file:fixtures/tuxguitar/invalidVersion.tg",
+        "file:fixtures/tuxguitar/notTuxGuitar.tg",
+        "file:fixtures/tuxguitar/invalidContent.tg",
+        "file:fixtures/tuxguitar/invalidContent2.tg",
+        "file:fixtures/tuxguitar/altRepeatLoop_20.tg",
+        "file:fixtures/tuxguitar/fix_20.tg",
+        "file:fixtures/tuxguitar/freeEditionMode_20.tg",
+        "file:fixtures/tuxguitar/getNextTied_20.tg",
+        "file:fixtures/tuxguitar/letRing_20.tg",
+        "file:fixtures/tuxguitar/tempo_20.tg",
+        "file:fixtures/tuxguitar/test_midi_20.tg",
+        "file:fixtures/tuxguitar/tiedNotes_20.tg",
+        "file:fixtures/tuxguitar/track_pitch_20.tg",
+        "file:fixtures/tuxguitar/tuxguitar_20.xsd"
+      ]
+    },
+    {
+      "id": "layer:fuzzing",
+      "name": "Fuzzing",
+      "description": "The fuzz crate and its two targets: any bytes as a TuxGuitar file (read) and write-then-read of whatever reads (write), seeded with the repository's fixtures by seeds.sh.",
+      "nodeIds": [
+        "config:fuzz/Cargo.toml",
+        "document:fuzz/README.md",
+        "file:fuzz/seeds.sh",
+        "file:fuzz/fuzz_targets/read.rs",
+        "file:fuzz/fuzz_targets/write.rs"
+      ]
+    },
+    {
+      "id": "layer:testing",
+      "name": "Testing",
+      "description": "The tests and the runner that drives them: TuxGuitar's own files checked in OxiGuitar's terms, the round trip, the contract through the plugin host, the corpus, and scripts/test-all.py with its suite.json.",
+      "nodeIds": [
+        "file:tests/tuxguitar_files.rs",
+        "file:tests/read_write.rs",
+        "file:tests/contract.rs",
+        "file:tests/corpus.rs",
+        "file:tests/support/corpus.rs",
+        "config:tests/suite.json",
+        "file:scripts/test-all.py",
+        "file:scripts/apt-install.sh"
+      ]
+    },
+    {
+      "id": "layer:build-ci-releases",
+      "name": "Build, CI and Releases",
+      "description": "The policies and the workflows: Cargo.toml, clippy.toml, deny.toml, rustfmt.toml, .gitattributes, dependabot.yml, book.toml; and the CI (six systems, MSRV, cargo-deny), the manual's build and publish, the fuzz runs, and the release pipeline.",
+      "nodeIds": [
+        "config:Cargo.toml",
+        "config:clippy.toml",
+        "config:deny.toml",
+        "config:rustfmt.toml",
+        "config:.gitattributes",
+        "config:.github/dependabot.yml",
+        "config:docs/manual/book.toml",
+        "pipeline:.github/workflows/ci.yml",
+        "pipeline:.github/workflows/docs.yml",
+        "pipeline:.github/workflows/fuzz.yml",
+        "pipeline:.github/workflows/publish.yml",
+        "pipeline:.github/workflows/release.yml"
+      ]
+    },
+    {
+      "id": "layer:project-docs",
+      "name": "Project Docs",
+      "description": "The repository's own documents: the README, the changelog, the contributing guide, the design decisions, the pull-request template, and the standing rules for agent sessions.",
+      "nodeIds": [
+        "document:README.md",
+        "document:CHANGELOG.md",
+        "document:CONTRIBUTING.md",
+        "document:docs/design.md",
+        "document:.github/pull_request_template.md",
+        "document:CLAUDE.md"
+      ]
+    },
+    {
+      "id": "layer:user-manual",
+      "name": "User Manual",
+      "description": "The mdBook manual (docs/manual/): what the plugin is for, how to use it, how it works, the features and their tests, how to run the tests, and the credits.",
+      "nodeIds": [
+        "document:docs/manual/src/README.md",
+        "document:docs/manual/src/SUMMARY.md",
+        "document:docs/manual/src/use-cases.md",
+        "document:docs/manual/src/how-it-works.md",
+        "document:docs/manual/src/requirements.md",
+        "document:docs/manual/src/install.md",
+        "document:docs/manual/src/features.md",
+        "document:docs/manual/src/testing.md",
+        "document:docs/manual/src/credits.md"
+      ]
+    }
+  ],
+  "tour": [
+    {
+      "order": 1,
+      "title": "What the Plugin Is",
+      "description": "oxiguitar-tuxguitar lets OxiGuitar open and save songs in TuxGuitar 2 — the free tab editor long standard on Linux — whose .tg files are a ZIP holding the song as XML. The host loads lib.rs, which answers for the format 'tg' only, and recognises the file by its contents (a ZIP holding version.txt), never its extension. The binary .tg of TuxGuitar 0.7 to 1.5 is not read: TuxGuitar 2 opens those and saves them in the newer form.",
+      "nodeIds": [
+        "document:README.md",
+        "file:src/lib.rs",
+        "config:manifest.json"
+      ]
+    },
+    {
+      "order": 2,
+      "title": "The File as It Is Stored",
+      "description": "container.rs opens the ZIP and checks version.txt — major 2 is read, any minor with a note, anything else refused — with caps that keep a file claiming more from exhausting memory; archive writes it back. tg.rs fixes what the format says, ported from TuxGuitar's TGStream: the unit of time (11,531,520 per whole note, so every duration TuxGuitar can write is a whole number of units), the velocities, the harmonics. time.rs writes lengths as note values and fills the gaps a file leaves with rests.",
+      "nodeIds": [
+        "file:src/container.rs",
+        "file:src/tg.rs",
+        "file:src/time.rs"
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Reading the Song",
+      "description": "read.rs is the port of TuxGuitar's TGSongReaderImpl: the song's texts and info, master bars (time signatures, tempos, repeats, markers, alternate endings), and tracks — instrument, tuning, capo, staff and clef, lyrics, chord diagrams — and their bars of beats, each beat's two voices with their notes and effects, each value as TuxGuitar's own reader gives it. spell.rs keeps TuxGuitar's alternative enharmonic, and log.rs counts what the score can't carry, with the first place it happened.",
+      "nodeIds": [
+        "file:src/read.rs",
+        "file:src/spell.rs",
+        "file:src/log.rs"
+      ]
+    },
+    {
+      "order": 4,
+      "title": "Writing Back",
+      "description": "write.rs is the port of TuxGuitar's TGSongWriterImpl, the reverse of reading: a channel per track, a measure header per bar, and per track a measure per bar whose beats hold two voices that start together. Grace beats fold into the notes of the beat after them, and what the format can't hold is named in the losses before anything is written.",
+      "nodeIds": [
+        "file:src/write.rs",
+        "file:src/tg.rs"
+      ]
+    },
+    {
+      "order": 5,
+      "title": "TuxGuitar's Own Test Files",
+      "description": "The fixtures are TuxGuitar's own, copied unchanged from its repository at commit 9f2647d (LGPL-2.1, per NOTICE): reference_20.tg, the full-featured reference file its tests assert of; test_20.xml, hand-written, holding every element its tests exercise; the files TuxGuitar refuses (format 3.0, no version, the 1.5 form); and every other 2.x file, which must read. tests/tuxguitar_files.rs checks them in OxiGuitar's terms.",
+      "nodeIds": [
+        "document:fixtures/tuxguitar/NOTICE",
+        "file:fixtures/tuxguitar/test_20.xml",
+        "file:fixtures/tuxguitar/reference_20.tg"
+      ]
+    },
+    {
+      "order": 6,
+      "title": "The Design Decisions",
+      "description": "design.md records the decisions as Mateus made them: only the latest form, no library (the port is the library), one plugin one format, and what is read and written value by value. The manual's how-it-works.md explains the strategy to a reader: match TuxGuitar's own meaning for each value, test against TuxGuitar's own test files, validate what is written against its schema; features.md lists everything the plugin does and the test that checks it.",
+      "nodeIds": [
+        "document:docs/design.md",
+        "document:docs/manual/src/how-it-works.md",
+        "document:docs/manual/src/features.md"
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Fuzzing the Reader and the Writer",
+      "description": "fuzz/README.md explains the two targets: read.rs feeds any bytes to the reader — an error or a score that holds together, never a panic, a hang or an allocation of what the file claims; write.rs writes whatever reads back and reads it again. seeds.sh puts the repository's fixtures in each target's corpus first, and fuzz.yml runs both on pull requests that touch them.",
+      "nodeIds": [
+        "document:fuzz/README.md",
+        "file:fuzz/fuzz_targets/read.rs",
+        "file:fuzz/fuzz_targets/write.rs"
+      ]
+    },
+    {
+      "order": 8,
+      "title": "The Round Trip and the Contract",
+      "description": "read_write.rs reads each fixture, writes it back and reads it again — exact where the writer names no losses — and checks what is written validates against TuxGuitar's schema with xmllint. contract.rs builds the crate as an .oxp and checks it through OxiGuitar's own plugin host, as the app would load it. corpus.rs runs the same round trip over the maintainer's corpus of .tg files, recognised by contents.",
+      "nodeIds": [
+        "file:tests/read_write.rs",
+        "file:tests/contract.rs",
+        "file:tests/corpus.rs",
+        "file:fixtures/oxiguitar-test.tg"
+      ]
+    },
+    {
+      "order": 9,
+      "title": "The Test Runner",
+      "description": "scripts/test-all.py runs everything with one command — cargo test, the Features page check, and the corpus stage described in tests/suite.json (.tg files through the newest OxiGuitar, written back and read by the guitarpro plugin too) — and writes a summary the maintainer reads before committing. apt-install.sh installs the system packages the tests need.",
+      "nodeIds": [
+        "file:scripts/test-all.py",
+        "config:tests/suite.json",
+        "document:docs/manual/src/testing.md"
+      ]
+    },
+    {
+      "order": 10,
+      "title": "How It Ships",
+      "description": "build-oxp.sh packs tuxguitar.oxp for the system it runs on (a universal one on macOS); release.yml builds every target and makes the packages — a zip, .deb, .rpm, a per-user Windows installer, a macOS .pkg, SHA256SUMS; publish.yml tells the package repositories when the maintainer publishes; and ci.yml checks formatting, lint, tests on six systems, the MSRV and the licences before anything merges.",
+      "nodeIds": [
+        "file:build-oxp.sh",
+        "pipeline:.github/workflows/release.yml",
+        "pipeline:.github/workflows/publish.yml",
+        "pipeline:.github/workflows/ci.yml"
+      ]
+    }
+  ]
+}
