@@ -18,7 +18,7 @@ In plain words: TuxGuitar is a free, open-source tab editor written in Java, lon
 
 The picture is [`fixtures/oxiguitar-test.tg`](fixtures/oxiguitar-test.tg) opened in OxiGuitar: OxiGuitar's own test song saved by this plugin and read back.
 
-The file type is decided from the file's contents, never from its extension: OxiGuitar recognises a TuxGuitar 2 file as a ZIP archive holding `version.txt`. It needs OxiGuitar 0.18 or later (plugin interface 3.0).
+The file type is decided from the file's contents, never from its extension: OxiGuitar recognises a TuxGuitar 2 file as a ZIP archive holding `version.txt`. It needs OxiGuitar 0.29 or later (plugin interface 3.3).
 
 [docs/design.md](docs/design.md) says what is read and written and what is left out, and why.
 
