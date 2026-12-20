@@ -1,0 +1,2969 @@
+{
+  "version": "1.0.0",
+  "gitCommitHash": "8b5b541aee2bc0344d03408085c9f36f7936d5d7",
+  "generatedAt": "2026-12-14T17:17:37.514Z",
+  "files": {
+    ".gitattributes": {
+      "filePath": ".gitattributes",
+      "contentHash": "eefa491232344657464cbc8813e5ba6738950f1c9309ae151d71e1daf2b7ff80",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": false
+    },
+    ".github/dependabot.yml": {
+      "filePath": ".github/dependabot.yml",
+      "contentHash": "b0ddef8a72c67cb34f232072cfcc4add23a82cc793edf2e71d5820bc98bc809b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 24,
+      "hasStructuralAnalysis": false
+    },
+    ".github/pull_request_template.md": {
+      "filePath": ".github/pull_request_template.md",
+      "contentHash": "c47f34a75288774376f03a880fd7d180746f6034a5e345700913de091adc3f5f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 15,
+      "hasStructuralAnalysis": false
+    },
+    ".github/workflows/ci.yml": {
+      "filePath": ".github/workflows/ci.yml",
+      "contentHash": "1bcb24be05091638f04b1961aa181e1de741780402b5a7521dc459088f30504d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 175,
+      "hasStructuralAnalysis": false
+    },
+    ".github/workflows/docs.yml": {
+      "filePath": ".github/workflows/docs.yml",
+      "contentHash": "33f951121fdc02453306b982a231830da6e150bc70443298def22884526f67cf",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 90,
+      "hasStructuralAnalysis": false
+    },
+    ".github/workflows/fuzz.yml": {
+      "filePath": ".github/workflows/fuzz.yml",
+      "contentHash": "cdbec6c455c83af935d61fb1d21fd4a9534913cc6a0c33525f46ebeacf4efcc5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 68,
+      "hasStructuralAnalysis": false
+    },
+    ".github/workflows/publish.yml": {
+      "filePath": ".github/workflows/publish.yml",
+      "contentHash": "fe4996d9aebc1227b4dbba44fd2d208cb10ab800a4d44e37e45365cd3b467166",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 28,
+      "hasStructuralAnalysis": false
+    },
+    ".github/workflows/release.yml": {
+      "filePath": ".github/workflows/release.yml",
+      "contentHash": "a73d8ddafcddcc8a09cfbd20d42160eb7e45f43ec8642bc9a4a379117a03dfb2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 40,
+      "hasStructuralAnalysis": false
+    },
+    "CHANGELOG.md": {
+      "filePath": "CHANGELOG.md",
+      "contentHash": "92a59cb8c6dd30e95859552d3b5eaac921cb01bdeae5c4075eb8b4aef14a17b2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 67,
+      "hasStructuralAnalysis": false
+    },
+    "CLAUDE.md": {
+      "filePath": "CLAUDE.md",
+      "contentHash": "763140a99d2077e69a5e1d7a237459078e2a3b08b7fbe433c0d29edfa54ba2ae",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 36,
+      "hasStructuralAnalysis": false
+    },
+    "CONTRIBUTING.md": {
+      "filePath": "CONTRIBUTING.md",
+      "contentHash": "cbf23cb1dece3aee88ed1f5928ebfd84b469c55e6a454fbba475f4fecbd2ad37",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 25,
+      "hasStructuralAnalysis": false
+    },
+    "Cargo.toml": {
+      "filePath": "Cargo.toml",
+      "contentHash": "01f26190b8d1623e42a92bcd6f04d582789ea92f0797c01b18278470d0d9165b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 74,
+      "hasStructuralAnalysis": false
+    },
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "baf006ec9a00e8ea050a7d3923ddf4f96bf39322e1f95db5b6da7667215efb00",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 69,
+      "hasStructuralAnalysis": false
+    },
+    "build-oxp.sh": {
+      "filePath": "build-oxp.sh",
+      "contentHash": "e4e4913ed298a5aa931faee361b78d23d3b0f0d567c5b63a1a4c269e2010b2d5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 78,
+      "hasStructuralAnalysis": false
+    },
+    "clippy.toml": {
+      "filePath": "clippy.toml",
+      "contentHash": "f47870687bec93d43189402220733f9f496cb22ec33914d2c35c4dc65c3ffa11",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": false
+    },
+    "deny.toml": {
+      "filePath": "deny.toml",
+      "contentHash": "e3533f4749ad3b5cc1868bf4a1ac96a33af22c34c142249de95883fda9e27bd7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 65,
+      "hasStructuralAnalysis": false
+    },
+    "docs/design.md": {
+      "filePath": "docs/design.md",
+      "contentHash": "8a714b999cf501c66eb76d7f0f8fe9e8a8431450fc65e2a91b0c653974a57a92",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 49,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/book.toml": {
+      "filePath": "docs/manual/book.toml",
+      "contentHash": "6a8e120e24215ae4f0684c3ad72818b6dab91f3242fb752d570bb0fdc25a6dcb",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 20,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/src/README.md": {
+      "filePath": "docs/manual/src/README.md",
+      "contentHash": "a019175346bc3793eb675cf8b81483e7afae14695e8d56cb2b35311306bc98dc",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 21,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/src/SUMMARY.md": {
+      "filePath": "docs/manual/src/SUMMARY.md",
+      "contentHash": "31d61df67dd6e06fb88930a3d64553acefef26b6eef31f2d93ed8e1f472ea428",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 12,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/src/credits.md": {
+      "filePath": "docs/manual/src/credits.md",
+      "contentHash": "2fc38e19c394fbedfd4b88854dd6e04db82838d37548ef2d5820d11d258beaec",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 36,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/src/features.md": {
+      "filePath": "docs/manual/src/features.md",
+      "contentHash": "0f2405c64d6b6680b995217b25a54e8946b0f28ab9f43cae160527c34830d976",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 16,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/src/how-it-works.md": {
+      "filePath": "docs/manual/src/how-it-works.md",
+      "contentHash": "7603d3573ea54933e5cc085ccd4412919e4198ba1a3445d3394116c9d4f8a5e9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 29,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/src/install.md": {
+      "filePath": "docs/manual/src/install.md",
+      "contentHash": "a6e0a3d4746f3532bbfe29e7c6529abe8db5f0a42957caaa389e3978a9323838",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 61,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/src/requirements.md": {
+      "filePath": "docs/manual/src/requirements.md",
+      "contentHash": "1aec62ae73501d30e05a82b2922df1611f009f472ed9a29d76de9db3f295c6ff",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 13,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/src/testing.md": {
+      "filePath": "docs/manual/src/testing.md",
+      "contentHash": "64b9e54535857ac305276d7f2a79392303c9455dea6b852cda1d2dca2ee94160",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 62,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/src/use-cases.md": {
+      "filePath": "docs/manual/src/use-cases.md",
+      "contentHash": "d4de66327526572dc199c22c3cebc1c0674a1facf211ff00a7e351db16efc9e4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 24,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/oxiguitar-test.tg": {
+      "filePath": "fixtures/oxiguitar-test.tg",
+      "contentHash": "a3adb500435f236dd579f75c24d0efd948c08c7bd5cd568d38217351c52715f0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/tuxguitar/NOTICE": {
+      "filePath": "fixtures/tuxguitar/NOTICE",
+      "contentHash": "9062fc4f8cbaf5dc0dc6908f8b017a70e79077357da49e95cf3e42c59b96c1fd",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 28,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/tuxguitar/Untitled_15.tg": {
+      "filePath": "fixtures/tuxguitar/Untitled_15.tg",
+      "contentHash": "7b73245227f67ee3f988299a2938709929a71d56a0f654506f3cbef784e83dda",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/tuxguitar/Untitled_20.tg": {
+      "filePath": "fixtures/tuxguitar/Untitled_20.tg",
+      "contentHash": "760ab78923b0f322b52c50bba65385f64a413211415f23e0a4802645dd268a55",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/tuxguitar/Untitled_extended_21.tg": {
+      "filePath": "fixtures/tuxguitar/Untitled_extended_21.tg",
+      "contentHash": "806c2f35b4dbeeac792b88bd1ef96a29bb05f4836c186bde290d2b530d76cbc3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/tuxguitar/Untitled_extended_30.tg": {
+      "filePath": "fixtures/tuxguitar/Untitled_extended_30.tg",
+      "contentHash": "b3d8c029ed0ef57bab3ccd914aba9f7825eb310b25689db618fc53f5718d8930",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/tuxguitar/altRepeatLoop_20.tg": {
+      "filePath": "fixtures/tuxguitar/altRepeatLoop_20.tg",
+      "contentHash": "30d7c0523df2e7c50263d68b7e9ccf6e35f5aa484b08b9e0f8426bd6fa91eea2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 5,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/tuxguitar/fix_20.tg": {
+      "filePath": "fixtures/tuxguitar/fix_20.tg",
+      "contentHash": "ed7f4b1d6295ccbd0e76dfa5b99af2d115e0b382fc7209bbdfacde2c43988f69",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/tuxguitar/freeEditionMode_20.tg": {
+      "filePath": "fixtures/tuxguitar/freeEditionMode_20.tg",
+      "contentHash": "9173ad4773128d966baec466a2f60596f01f3ba67702cd79567444b6237ce5ea",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/tuxguitar/getNextTied_20.tg": {
+      "filePath": "fixtures/tuxguitar/getNextTied_20.tg",
+      "contentHash": "faf2427657b1c41b344b4d184ca5fb5675cc4330ba724d9e7f9242dfe5ad02bd",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/tuxguitar/invalidContent.tg": {
+      "filePath": "fixtures/tuxguitar/invalidContent.tg",
+      "contentHash": "4be2aab2502dda388e541f024bad1ed878be6c0cfeb2ee2cb3c6a2c6ebad06d3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/tuxguitar/invalidContent2.tg": {
+      "filePath": "fixtures/tuxguitar/invalidContent2.tg",
+      "contentHash": "4be2aab2502dda388e541f024bad1ed878be6c0cfeb2ee2cb3c6a2c6ebad06d3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/tuxguitar/invalidVersion.tg": {
+      "filePath": "fixtures/tuxguitar/invalidVersion.tg",
+      "contentHash": "43485d27c5970c6bdf30ea9b40f7385565d2352594ef3321272feee95617f711",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 5,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/tuxguitar/letRing_20.tg": {
+      "filePath": "fixtures/tuxguitar/letRing_20.tg",
+      "contentHash": "7ff7e9aa227cee5068fdab0c4f828abc85f61e2a66b0ea48604305b6a4133f30",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 9,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/tuxguitar/noVersion.tg": {
+      "filePath": "fixtures/tuxguitar/noVersion.tg",
+      "contentHash": "f9d0a4083a5fb7deea9f7751e4272d628aaa950e0446196f70e5d786e1f8adeb",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/tuxguitar/notTuxGuitar.tg": {
+      "filePath": "fixtures/tuxguitar/notTuxGuitar.tg",
+      "contentHash": "aa51c7083b884379613e5d38ad99017f7e7ad9e20895ec2a8b8334ad2aae05d7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/tuxguitar/reference_15.tg": {
+      "filePath": "fixtures/tuxguitar/reference_15.tg",
+      "contentHash": "b3b797cea85455d5a20e3d78a32392413a81d317f14ff949cef0cd8dc5f9d006",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 10,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/tuxguitar/reference_20.tg": {
+      "filePath": "fixtures/tuxguitar/reference_20.tg",
+      "contentHash": "90538277012bb647da33223fb27373e49e0b2a0632004c5f3cbb167fe805875c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/tuxguitar/tempo_20.tg": {
+      "filePath": "fixtures/tuxguitar/tempo_20.tg",
+      "contentHash": "9027dbad8d21ab50e881ad7275f3d4e66120dadd958062c92cb55b2c7ae5416e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/tuxguitar/test_20.xml": {
+      "filePath": "fixtures/tuxguitar/test_20.xml",
+      "contentHash": "322847ef4b9ee81585cef26e8c401f2fc324e10b17ba9d2df329f1ccc332b850",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 206,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/tuxguitar/test_midi_20.tg": {
+      "filePath": "fixtures/tuxguitar/test_midi_20.tg",
+      "contentHash": "b0cd08feeafc7b2462ddfb4a252ce4cd0c656bf28ea0c7bd89cf01bbef34c6af",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/tuxguitar/tiedNotes_20.tg": {
+      "filePath": "fixtures/tuxguitar/tiedNotes_20.tg",
+      "contentHash": "1a2a4c6f4c4215da3ab949fc732c596c02601b445e86eded6370202f9bad1eb5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/tuxguitar/track_pitch_20.tg": {
+      "filePath": "fixtures/tuxguitar/track_pitch_20.tg",
+      "contentHash": "f7f990e2c428f600e0d0b3dda38b6c99fa96b845a82f3f9fad565daca338ddd2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    "fixtures/tuxguitar/tuxguitar_20.xsd": {
+      "filePath": "fixtures/tuxguitar/tuxguitar_20.xsd",
+      "contentHash": "369e9630787de5f1800a689cec658478f4efcaedb5f7286f8e53d9245f0a299b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 475,
+      "hasStructuralAnalysis": false
+    },
+    "fuzz/Cargo.toml": {
+      "filePath": "fuzz/Cargo.toml",
+      "contentHash": "d73188d15ea5987461fd70439bdb442999d9fbf2fa0bb341be3a6b53129a996f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 38,
+      "hasStructuralAnalysis": false
+    },
+    "fuzz/README.md": {
+      "filePath": "fuzz/README.md",
+      "contentHash": "ccc24c2ce27f95e1eb3f2c5e38c4db82e03f8d28ee734864c722322ff16aa64b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 15,
+      "hasStructuralAnalysis": false
+    },
+    "fuzz/fuzz_targets/read.rs": {
+      "filePath": "fuzz/fuzz_targets/read.rs",
+      "contentHash": "ac9d0fe4449f894de34c997e61c2278ba674289db564715603962529b8028fd2",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "libfuzzer_sys",
+          "specifiers": [
+            "fuzz_target"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 14,
+      "hasStructuralAnalysis": true
+    },
+    "fuzz/fuzz_targets/write.rs": {
+      "filePath": "fuzz/fuzz_targets/write.rs",
+      "contentHash": "aeacc0b56666665b38024b43f7a9dbe35efaac50b6b48c6172e625235103b896",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "libfuzzer_sys",
+          "specifiers": [
+            "fuzz_target"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 19,
+      "hasStructuralAnalysis": true
+    },
+    "fuzz/seeds.sh": {
+      "filePath": "fuzz/seeds.sh",
+      "contentHash": "77b855b8f31bc484df55e5b5c8490f86721619c9ee7f81922579acd470b3c285",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 12,
+      "hasStructuralAnalysis": false
+    },
+    "manifest.json": {
+      "filePath": "manifest.json",
+      "contentHash": "b2e7bd4175addcae5f9c724df25541ba1636869036fd5dcc9253d68928536818",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 25,
+      "hasStructuralAnalysis": false
+    },
+    "rustfmt.toml": {
+      "filePath": "rustfmt.toml",
+      "contentHash": "d461d42d0e324e3bd489a46e068794c0358a9f542c90495ed15ee2e581cb66ad",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": false
+    },
+    "scripts/apt-install.sh": {
+      "filePath": "scripts/apt-install.sh",
+      "contentHash": "d606561debc45b9bae8a67a795d18331c47808cba1641803251be82707b6b664",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 141,
+      "hasStructuralAnalysis": false
+    },
+    "scripts/test-all.py": {
+      "filePath": "scripts/test-all.py",
+      "contentHash": "374f7453d6246c4fe59ed3d51adc808dacc155e8f821ea4467b71f98dc8d97cb",
+      "functions": [
+        {
+          "name": "resolved",
+          "params": [
+            "cmd",
+            "env"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "run_capture",
+          "params": [
+            "cmd",
+            "cwd",
+            "env",
+            "timeout"
+          ],
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "stream",
+          "params": [
+            "cmd",
+            "out",
+            "env",
+            "on_line",
+            "cwd"
+          ],
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "load_suite",
+          "params": [],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "host_triple",
+          "params": [],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "this_os",
+          "params": [],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "this_arch",
+          "params": [],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "applies_here",
+          "params": [
+            "item"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "why_not_here",
+          "params": [
+            "item"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "repository",
+          "params": [
+            "suite"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "sha256_of",
+          "params": [
+            "path"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "describe_corpus",
+          "params": [
+            "corpus",
+            "out"
+          ],
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "exe_key",
+          "params": [
+            "path"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "package_name",
+          "params": [
+            "package_id"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "run_stage",
+          "params": [
+            "stage",
+            "out",
+            "env",
+            "args"
+          ],
+          "exported": true,
+          "lineCount": 46
+        },
+        {
+          "name": "run_setup",
+          "params": [
+            "step",
+            "out",
+            "env"
+          ],
+          "exported": true,
+          "lineCount": 27
+        },
+        {
+          "name": "parse_features",
+          "params": [
+            "path"
+          ],
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "matches",
+          "params": [
+            "token",
+            "tests"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "check_features",
+          "params": [
+            "path",
+            "tests",
+            "stages"
+          ],
+          "exported": true,
+          "lineCount": 31
+        },
+        {
+          "name": "version_key",
+          "params": [
+            "tag"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "latest_core_tag",
+          "params": [
+            "out"
+          ],
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "exe",
+          "params": [
+            "name"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "cargo_target_dir",
+          "params": [
+            "cwd",
+            "env"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "cargo_with_progress",
+          "params": [
+            "cmd",
+            "cwd",
+            "out",
+            "env",
+            "label"
+          ],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "cache_dir",
+          "params": [],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "prepare_core",
+          "params": [
+            "args",
+            "out",
+            "env"
+          ],
+          "exported": true,
+          "lineCount": 36
+        },
+        {
+          "name": "core_reads_archives",
+          "params": [
+            "core"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "pack_plugin",
+          "params": [
+            "library",
+            "manifest",
+            "folder",
+            "file"
+          ],
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "build_plugin_files",
+          "params": [
+            "suite",
+            "args",
+            "out",
+            "env",
+            "dest",
+            "archives"
+          ],
+          "exported": true,
+          "lineCount": 27
+        },
+        {
+          "name": "run_contract",
+          "params": [
+            "core",
+            "files",
+            "out",
+            "env",
+            "needed"
+          ],
+          "exported": true,
+          "lineCount": 26
+        },
+        {
+          "name": "info_text",
+          "params": [
+            "cli",
+            "file",
+            "env",
+            "names"
+          ],
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "plugin_names",
+          "params": [
+            "suite"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "fetch_readers",
+          "params": [
+            "core",
+            "names",
+            "out",
+            "env",
+            "out_dir"
+          ],
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "corpus_through_core",
+          "params": [
+            "core",
+            "plugin_dir",
+            "corpus",
+            "cfg",
+            "out",
+            "env",
+            "out_dir",
+            "ours",
+            "readers"
+          ],
+          "exported": true,
+          "lineCount": 92
+        },
+        {
+          "name": "env_info",
+          "params": [
+            "args",
+            "suite",
+            "corpus_info"
+          ],
+          "exported": true,
+          "lineCount": 37
+        },
+        {
+          "name": "read_corpus_reports",
+          "params": [
+            "report_dir"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "tail",
+          "params": [
+            "lines",
+            "n"
+          ],
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "write_summary",
+          "params": [
+            "path",
+            "info",
+            "stages",
+            "results",
+            "failures",
+            "crashes",
+            "corpus_reports",
+            "features",
+            "log_name",
+            "contract_fails",
+            "hashes"
+          ],
+          "exported": true,
+          "lineCount": 107
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 227
+        }
+      ],
+      "classes": [
+        {
+          "name": "Out",
+          "methods": [
+            "__init__",
+            "stamp",
+            "logline",
+            "section",
+            "say",
+            "_clear_bar",
+            "progress",
+            "end_progress",
+            "close"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 68
+        },
+        {
+          "name": "Cargo",
+          "methods": [
+            "__init__",
+            "_count_lock_packages",
+            "build",
+            "ident",
+            "list_tests",
+            "test_id",
+            "run"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 158
+        }
+      ],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "_dt"
+          ]
+        },
+        {
+          "source": "hashlib",
+          "specifiers": [
+            "hashlib"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "platform",
+          "specifiers": [
+            "platform"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "shutil",
+          "specifiers": [
+            "shutil"
+          ]
+        },
+        {
+          "source": "subprocess",
+          "specifiers": [
+            "subprocess"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "threading",
+          "specifiers": [
+            "threading"
+          ]
+        },
+        {
+          "source": "time",
+          "specifiers": [
+            "time"
+          ]
+        },
+        {
+          "source": "tempfile",
+          "specifiers": [
+            "tempfile"
+          ]
+        },
+        {
+          "source": "urllib.error",
+          "specifiers": [
+            "urllib.error"
+          ]
+        },
+        {
+          "source": "urllib.parse",
+          "specifiers": [
+            "urllib.parse"
+          ]
+        },
+        {
+          "source": "urllib.request",
+          "specifiers": [
+            "urllib.request"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        }
+      ],
+      "exports": [
+        "Out",
+        "resolved",
+        "run_capture",
+        "stream",
+        "load_suite",
+        "host_triple",
+        "this_os",
+        "this_arch",
+        "applies_here",
+        "why_not_here",
+        "repository",
+        "sha256_of",
+        "describe_corpus",
+        "exe_key",
+        "package_name",
+        "Cargo",
+        "run_stage",
+        "run_setup",
+        "parse_features",
+        "matches",
+        "check_features",
+        "version_key",
+        "latest_core_tag",
+        "exe",
+        "cargo_target_dir",
+        "cargo_with_progress",
+        "cache_dir",
+        "prepare_core",
+        "core_reads_archives",
+        "pack_plugin",
+        "build_plugin_files",
+        "run_contract",
+        "info_text",
+        "plugin_names",
+        "fetch_readers",
+        "corpus_through_core",
+        "env_info",
+        "read_corpus_reports",
+        "tail",
+        "write_summary",
+        "main"
+      ],
+      "totalLines": 1394,
+      "hasStructuralAnalysis": true
+    },
+    "src/container.rs": {
+      "filePath": "src/container.rs",
+      "contentHash": "6355eaa44efacc2f55eaf81f0d39983af0892a449c7294c2917c814a1b3f1956",
+      "functions": [
+        {
+          "name": "open",
+          "owner": "",
+          "params": [
+            "data"
+          ],
+          "returnType": "Result<Opened, String>",
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "parse_version",
+          "owner": "",
+          "params": [
+            "data"
+          ],
+          "returnType": "Result<Version, String>",
+          "exported": false,
+          "lineCount": 19
+        },
+        {
+          "name": "read_member",
+          "owner": "",
+          "params": [
+            "archive",
+            "name",
+            "max"
+          ],
+          "returnType": "Result<Vec<u8>, String>",
+          "exported": false,
+          "lineCount": 17
+        },
+        {
+          "name": "archive",
+          "owner": "",
+          "params": [
+            "xml"
+          ],
+          "returnType": "Result<Vec<u8>, String>",
+          "exported": true,
+          "lineCount": 14
+        }
+      ],
+      "classes": [
+        {
+          "name": "Version",
+          "methods": [],
+          "properties": [
+            "major",
+            "minor"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "Opened",
+          "methods": [],
+          "properties": [
+            "version",
+            "content"
+          ],
+          "exported": true,
+          "lineCount": 4
+        }
+      ],
+      "imports": [
+        {
+          "source": "std::io",
+          "specifiers": [
+            "Cursor",
+            "Read",
+            "Write"
+          ]
+        },
+        {
+          "source": "zip::write",
+          "specifiers": [
+            "SimpleFileOptions"
+          ]
+        },
+        {
+          "source": "crate::tg",
+          "specifiers": [
+            "CONTENT_FILE",
+            "MAJOR",
+            "MINOR",
+            "VERSION_FILE",
+            "VERSION_PREFIX"
+          ]
+        }
+      ],
+      "exports": [
+        "Version",
+        "Opened",
+        "open",
+        "archive"
+      ],
+      "totalLines": 155,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib.rs": {
+      "filePath": "src/lib.rs",
+      "contentHash": "42ea3f37ad6307f06d75ed01f82b16db95dc8764fc06fadd2150adb4117be247",
+      "functions": [
+        {
+          "name": "read",
+          "owner": "",
+          "params": [
+            "data"
+          ],
+          "returnType": "Result<Read, Error>",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "write",
+          "owner": "",
+          "params": [
+            "score"
+          ],
+          "returnType": "Result<Written, Error>",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "invalid",
+          "owner": "",
+          "params": [
+            "message"
+          ],
+          "returnType": "Error",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "start",
+          "owner": null,
+          "params": [
+            "_host"
+          ],
+          "returnType": "Result<TuxGuitar, Error>",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "reader",
+          "owner": null,
+          "params": [
+            "format"
+          ],
+          "returnType": "Option<&dyn FormatReader>",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "writer",
+          "owner": null,
+          "params": [
+            "format"
+          ],
+          "returnType": "Option<&dyn FormatWriter>",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "read",
+          "owner": null,
+          "params": [
+            "data"
+          ],
+          "returnType": "Result<Read, Error>",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "write",
+          "owner": null,
+          "params": [
+            "score"
+          ],
+          "returnType": "Result<Written, Error>",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [
+        {
+          "name": "TuxGuitar",
+          "methods": [
+            "start",
+            "reader",
+            "writer",
+            "read",
+            "write"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 1
+        }
+      ],
+      "imports": [
+        {
+          "source": "oxiguitar_model",
+          "specifiers": [
+            "wire"
+          ]
+        },
+        {
+          "source": "oxiguitar_plugin",
+          "specifiers": [
+            "Error",
+            "ErrorKind",
+            "FormatReader",
+            "FormatWriter",
+            "Host",
+            "Plugin",
+            "Read",
+            "Written",
+            "score"
+          ]
+        }
+      ],
+      "exports": [
+        "read",
+        "write",
+        "TuxGuitar"
+      ],
+      "totalLines": 95,
+      "hasStructuralAnalysis": true
+    },
+    "src/log.rs": {
+      "filePath": "src/log.rs",
+      "contentHash": "7fd5348a48f87afc332d6226afe060eba08a08bc1f9f6fabb4c2b15f42480321",
+      "functions": [
+        {
+          "name": "lost",
+          "owner": "Log",
+          "params": [
+            "message",
+            "place"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "note",
+          "owner": "Log",
+          "params": [
+            "message",
+            "place"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "add",
+          "owner": "Log",
+          "params": [
+            "level",
+            "message",
+            "place"
+          ],
+          "exported": false,
+          "lineCount": 16
+        },
+        {
+          "name": "into_entries",
+          "owner": "Log",
+          "params": [],
+          "returnType": "Vec<LogEntry>",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "place",
+          "owner": "",
+          "params": [
+            "bar",
+            "track"
+          ],
+          "returnType": "String",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [
+        {
+          "name": "Log",
+          "methods": [
+            "lost",
+            "note",
+            "add",
+            "into_entries"
+          ],
+          "properties": [
+            "entries"
+          ],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "imports": [
+        {
+          "source": "oxiguitar_plugin",
+          "specifiers": [
+            "Level",
+            "LogEntry"
+          ]
+        }
+      ],
+      "exports": [
+        "Log",
+        "lost",
+        "note",
+        "into_entries",
+        "place"
+      ],
+      "totalLines": 72,
+      "hasStructuralAnalysis": true
+    },
+    "src/read.rs": {
+      "filePath": "src/read.rs",
+      "contentHash": "31276636a658068eba6ae9144cce5fbd7d2bd7dfce5973742436c5fe724259e6",
+      "functions": [
+        {
+          "name": "read",
+          "owner": "",
+          "params": [
+            "data"
+          ],
+          "returnType": "Result<Imported, String>",
+          "exported": true,
+          "lineCount": 39
+        },
+        {
+          "name": "song",
+          "owner": "Reader",
+          "params": [
+            "song"
+          ],
+          "returnType": "Result<(), String>",
+          "exported": false,
+          "lineCount": 45
+        },
+        {
+          "name": "headers",
+          "owner": "Reader",
+          "params": [
+            "headers"
+          ],
+          "returnType": "Result<(), String>",
+          "exported": false,
+          "lineCount": 99
+        },
+        {
+          "name": "track",
+          "owner": "Reader",
+          "params": [
+            "ti",
+            "node",
+            "channels",
+            "keys"
+          ],
+          "returnType": "Result<Track, String>",
+          "exported": false,
+          "lineCount": 181
+        },
+        {
+          "name": "bar",
+          "owner": "Reader",
+          "params": [
+            "ti",
+            "bi",
+            "measure",
+            "bar_start",
+            "staff",
+            "key",
+            "pitch_offset",
+            "track"
+          ],
+          "returnType": "Result<Bar, String>",
+          "exported": false,
+          "lineCount": 136
+        },
+        {
+          "name": "voice",
+          "owner": "Reader",
+          "params": [
+            "node",
+            "at",
+            "staff",
+            "key",
+            "pitch_offset",
+            "percussion"
+          ],
+          "returnType": "Result<Option<(Option<Beat>, Beat)>, String>",
+          "exported": false,
+          "lineCount": 84
+        },
+        {
+          "name": "place",
+          "owner": "Reader",
+          "params": [
+            "staff",
+            "string",
+            "fret",
+            "pitch_offset",
+            "percussion",
+            "at"
+          ],
+          "returnType": "Option<NotePlace>",
+          "exported": false,
+          "lineCount": 39
+        },
+        {
+          "name": "note_effects",
+          "owner": "Reader",
+          "params": [
+            "n",
+            "note",
+            "beat",
+            "at"
+          ],
+          "returnType": "Result<(), String>",
+          "exported": false,
+          "lineCount": 110
+        },
+        {
+          "name": "grace",
+          "owner": "Reader",
+          "params": [
+            "g",
+            "string",
+            "staff",
+            "pitch_offset",
+            "percussion",
+            "at"
+          ],
+          "returnType": "Result<(Note, NoteValue, bool), String>",
+          "exported": false,
+          "lineCount": 36
+        },
+        {
+          "name": "sounding",
+          "owner": "",
+          "params": [
+            "staff",
+            "note"
+          ],
+          "returnType": "Option<Pitch>",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "channel",
+          "owner": "",
+          "params": [
+            "node"
+          ],
+          "returnType": "Result<Channel, String>",
+          "exported": false,
+          "lineCount": 22
+        },
+        {
+          "name": "tempo",
+          "owner": "",
+          "params": [
+            "node",
+            "at"
+          ],
+          "returnType": "Result<f64, String>",
+          "exported": false,
+          "lineCount": 15
+        },
+        {
+          "name": "duration",
+          "owner": "",
+          "params": [
+            "node",
+            "at"
+          ],
+          "returnType": "Result<Duration, String>",
+          "exported": false,
+          "lineCount": 28
+        },
+        {
+          "name": "stroke",
+          "owner": "",
+          "params": [
+            "node",
+            "at"
+          ],
+          "returnType": "Result<Option<Stroke>, String>",
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "chord",
+          "owner": "",
+          "params": [
+            "node",
+            "at"
+          ],
+          "returnType": "Result<ChordDiagram, String>",
+          "exported": false,
+          "lineCount": 16
+        },
+        {
+          "name": "add_chord",
+          "owner": "",
+          "params": [
+            "track",
+            "chord"
+          ],
+          "returnType": "usize",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "curve",
+          "owner": "",
+          "params": [
+            "node",
+            "cents",
+            "at"
+          ],
+          "returnType": "Result<Bend, String>",
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "color",
+          "owner": "",
+          "params": [
+            "node",
+            "at"
+          ],
+          "returnType": "Result<Color, String>",
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "child",
+          "owner": "",
+          "params": [
+            "node",
+            "name"
+          ],
+          "returnType": "Option<Node<'a, 'i>>",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "children",
+          "owner": "",
+          "params": [
+            "node",
+            "name"
+          ],
+          "returnType": "impl Iterator<Item = Node<'a, 'i>>",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "has",
+          "owner": "",
+          "params": [
+            "node",
+            "name"
+          ],
+          "returnType": "bool",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "text_of",
+          "owner": "",
+          "params": [
+            "node",
+            "name"
+          ],
+          "returnType": "String",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "int",
+          "owner": "",
+          "params": [
+            "node",
+            "at"
+          ],
+          "returnType": "Result<i64, String>",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "attr_int",
+          "owner": "",
+          "params": [
+            "node",
+            "name",
+            "at"
+          ],
+          "returnType": "Result<i64, String>",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "parse",
+          "owner": "",
+          "params": [
+            "text",
+            "what",
+            "at"
+          ],
+          "returnType": "Result<T, String>",
+          "exported": false,
+          "lineCount": 5
+        }
+      ],
+      "classes": [
+        {
+          "name": "Imported",
+          "methods": [],
+          "properties": [
+            "score",
+            "log"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "Reader",
+          "methods": [
+            "song",
+            "headers",
+            "track",
+            "bar",
+            "voice",
+            "place",
+            "note_effects",
+            "grace"
+          ],
+          "properties": [
+            "log",
+            "score"
+          ],
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "Channel",
+          "methods": [],
+          "properties": [
+            "id",
+            "bank",
+            "program",
+            "volume",
+            "balance",
+            "effects",
+            "parameters"
+          ],
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "BeatShared",
+          "methods": [],
+          "properties": [
+            "stroke",
+            "pick_stroke",
+            "chord",
+            "text"
+          ],
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "Placed",
+          "methods": [],
+          "properties": [
+            "start",
+            "beat",
+            "graces",
+            "main"
+          ],
+          "exported": false,
+          "lineCount": 7
+        }
+      ],
+      "imports": [
+        {
+          "source": "oxiguitar_model",
+          "specifiers": [
+            "Bar",
+            "Beat",
+            "BeatKind",
+            "BeatTechnique",
+            "Bend",
+            "BendPoint",
+            "ChordDiagram",
+            "Clef",
+            "Color",
+            "Duration",
+            "Fade",
+            "GraceKind",
+            "Harmonic",
+            "Instrument",
+            "KeyMode",
+            "KeySignature",
+            "LyricLine",
+            "Marker",
+            "MasterBar",
+            "Mix",
+            "Note",
+            "NotePlace",
+            "NoteValue",
+            "Pitch",
+            "Ratio",
+            "Score",
+            "Slide",
+            "Staff",
+            "Stroke",
+            "StrokeDirection",
+            "TempoChange",
+            "TimeSignature",
+            "Track",
+            "Trill",
+            "TripletFeel",
+            "Tuplet",
+            "Vibrato",
+            "Voice"
+          ]
+        },
+        {
+          "source": "roxmltree",
+          "specifiers": [
+            "Node"
+          ]
+        },
+        {
+          "source": "crate",
+          "specifiers": [
+            "container"
+          ]
+        },
+        {
+          "source": "crate::log",
+          "specifiers": [
+            "Log",
+            "place"
+          ]
+        },
+        {
+          "source": "crate",
+          "specifiers": [
+            "spell"
+          ]
+        },
+        {
+          "source": "crate",
+          "specifiers": [
+            "tg"
+          ]
+        },
+        {
+          "source": "crate",
+          "specifiers": [
+            "time"
+          ]
+        }
+      ],
+      "exports": [
+        "Imported",
+        "read"
+      ],
+      "totalLines": 1066,
+      "hasStructuralAnalysis": true
+    },
+    "src/spell.rs": {
+      "filePath": "src/spell.rs",
+      "contentHash": "1b22e4e3a6032eb26a0400edcbfbc6e87e1c5e632b608afa3990e837ac40e49e",
+      "functions": [
+        {
+          "name": "alternative",
+          "owner": "",
+          "params": [
+            "pitch",
+            "key"
+          ],
+          "returnType": "Option<Spelling>",
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "oxiguitar_model",
+          "specifiers": [
+            "KeySignature",
+            "Pitch",
+            "Spelling"
+          ]
+        }
+      ],
+      "exports": [
+        "alternative"
+      ],
+      "totalLines": 53,
+      "hasStructuralAnalysis": true
+    },
+    "src/tg.rs": {
+      "filePath": "src/tg.rs",
+      "contentHash": "29379ccbc667362e281bc33cc22b1784a241e4b85e12115d0d4e67c838b5174b",
+      "functions": [
+        {
+          "name": "dynamic",
+          "owner": "",
+          "params": [
+            "velocity"
+          ],
+          "returnType": "(Dynamic, bool)",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "velocity",
+          "owner": "",
+          "params": [
+            "dynamic"
+          ],
+          "returnType": "i64",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "value",
+          "owner": "",
+          "params": [
+            "n"
+          ],
+          "returnType": "Option<NoteValue>",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "oxiguitar_model",
+          "specifiers": [
+            "Dynamic",
+            "NoteValue"
+          ]
+        }
+      ],
+      "exports": [
+        "dynamic",
+        "velocity",
+        "value"
+      ],
+      "totalLines": 143,
+      "hasStructuralAnalysis": true
+    },
+    "src/time.rs": {
+      "filePath": "src/time.rs",
+      "contentHash": "9b4e38568e9dc4d61c85a06a6f6e28e6d847b125e85efdc7da6d6a8823648062",
+      "functions": [
+        {
+          "name": "fill",
+          "owner": "",
+          "params": [
+            "len"
+          ],
+          "returnType": "Vec<Duration>",
+          "exported": true,
+          "lineCount": 69
+        },
+        {
+          "name": "is_dyadic",
+          "owner": "",
+          "params": [
+            "r"
+          ],
+          "returnType": "bool",
+          "exported": false,
+          "lineCount": 4
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "oxiguitar_model",
+          "specifiers": [
+            "Duration",
+            "NoteValue",
+            "Ratio",
+            "Tuplet"
+          ]
+        }
+      ],
+      "exports": [
+        "fill"
+      ],
+      "totalLines": 132,
+      "hasStructuralAnalysis": true
+    },
+    "src/write.rs": {
+      "filePath": "src/write.rs",
+      "contentHash": "fd68fbc2f97ae4f5e3234cece0365cad94e0ef741d0ca99fa163ebac58978ad7",
+      "functions": [
+        {
+          "name": "write",
+          "owner": "",
+          "params": [
+            "score"
+          ],
+          "returnType": "Result<(Vec<u8>, Log), String>",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "lost",
+          "owner": "Writer<'_>",
+          "params": [
+            "message"
+          ],
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "kept_as",
+          "owner": "Writer<'_>",
+          "params": [
+            "message"
+          ],
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "song",
+          "owner": "Writer<'_>",
+          "params": [],
+          "exported": false,
+          "lineCount": 66
+        },
+        {
+          "name": "channel",
+          "owner": "Writer<'_>",
+          "params": [
+            "ti",
+            "track"
+          ],
+          "exported": false,
+          "lineCount": 30
+        },
+        {
+          "name": "header",
+          "owner": "Writer<'_>",
+          "params": [
+            "mb",
+            "previous_bpm",
+            "line_break"
+          ],
+          "returnType": "f64",
+          "exported": false,
+          "lineCount": 111
+        },
+        {
+          "name": "plan",
+          "owner": "Writer<'_>",
+          "params": [
+            "track"
+          ],
+          "returnType": "Plan",
+          "exported": false,
+          "lineCount": 29
+        },
+        {
+          "name": "track",
+          "owner": "Writer<'_>",
+          "params": [
+            "ti",
+            "track"
+          ],
+          "exported": false,
+          "lineCount": 115
+        },
+        {
+          "name": "placed",
+          "owner": "Writer<'_>",
+          "params": [
+            "voice"
+          ],
+          "returnType": "Vec<(Ratio, Placed<'b>)>",
+          "exported": false,
+          "lineCount": 30
+        },
+        {
+          "name": "beats",
+          "owner": "Writer<'_>",
+          "params": [
+            "track",
+            "staff",
+            "bar",
+            "mb",
+            "bar_start",
+            "first_bar",
+            "plan",
+            "drum_strings"
+          ],
+          "exported": false,
+          "lineCount": 82
+        },
+        {
+          "name": "empty_beat",
+          "owner": "Writer<'_>",
+          "params": [
+            "bar_start"
+          ],
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "beat_shared",
+          "owner": "Writer<'_>",
+          "params": [
+            "track",
+            "beat"
+          ],
+          "exported": false,
+          "lineCount": 27
+        },
+        {
+          "name": "chord",
+          "owner": "Writer<'_>",
+          "params": [
+            "c"
+          ],
+          "exported": false,
+          "lineCount": 16
+        },
+        {
+          "name": "voice",
+          "owner": "Writer<'_>",
+          "params": [
+            "staff",
+            "mb",
+            "plan",
+            "p",
+            "drum_strings"
+          ],
+          "exported": false,
+          "lineCount": 60
+        },
+        {
+          "name": "place",
+          "owner": "Writer<'_>",
+          "params": [
+            "plan",
+            "note",
+            "taken",
+            "drum_strings"
+          ],
+          "returnType": "Option<(u8, u8)>",
+          "exported": false,
+          "lineCount": 65
+        },
+        {
+          "name": "duration",
+          "owner": "Writer<'_>",
+          "params": [
+            "d"
+          ],
+          "exported": false,
+          "lineCount": 36
+        },
+        {
+          "name": "value",
+          "owner": "Writer<'_>",
+          "params": [
+            "v",
+            "what"
+          ],
+          "returnType": "u16",
+          "exported": false,
+          "lineCount": 17
+        },
+        {
+          "name": "unheld_beat_marks",
+          "owner": "Writer<'_>",
+          "params": [
+            "beat"
+          ],
+          "exported": false,
+          "lineCount": 32
+        },
+        {
+          "name": "graces",
+          "owner": "Writer<'_>",
+          "params": [
+            "plan",
+            "g",
+            "notes"
+          ],
+          "returnType": "Vec<(u8, Grace)>",
+          "exported": false,
+          "lineCount": 52
+        },
+        {
+          "name": "note",
+          "owner": "Writer<'_>",
+          "params": [
+            "staff",
+            "mb",
+            "beat",
+            "string",
+            "fret",
+            "note",
+            "grace",
+            "velocity"
+          ],
+          "exported": false,
+          "lineCount": 164
+        },
+        {
+          "name": "curve",
+          "owner": "Writer<'_>",
+          "params": [
+            "tag",
+            "b",
+            "cents",
+            "what"
+          ],
+          "exported": false,
+          "lineCount": 30
+        },
+        {
+          "name": "harmonic",
+          "owner": "Writer<'_>",
+          "params": [
+            "h",
+            "fret"
+          ],
+          "exported": false,
+          "lineCount": 39
+        },
+        {
+          "name": "text",
+          "owner": "Writer<'_>",
+          "params": [
+            "tag",
+            "attrs",
+            "text"
+          ],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "xml_char",
+          "owner": "",
+          "params": [
+            "c"
+          ],
+          "returnType": "bool",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "start",
+          "owner": "Xml",
+          "params": [
+            "tag",
+            "attrs"
+          ],
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "open",
+          "owner": "Xml",
+          "params": [
+            "tag",
+            "attrs"
+          ],
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "close",
+          "owner": "Xml",
+          "params": [
+            "tag"
+          ],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "empty",
+          "owner": "Xml",
+          "params": [
+            "tag",
+            "attrs"
+          ],
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "leaf",
+          "owner": "Xml",
+          "params": [
+            "tag",
+            "attrs",
+            "text"
+          ],
+          "exported": false,
+          "lineCount": 9
+        }
+      ],
+      "classes": [
+        {
+          "name": "Writer",
+          "methods": [],
+          "properties": [
+            "score",
+            "log",
+            "at",
+            "xml"
+          ],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "Plan",
+          "methods": [],
+          "properties": [
+            "tuning",
+            "capo",
+            "drums"
+          ],
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "Placed",
+          "methods": [],
+          "properties": [
+            "beat",
+            "grace"
+          ],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "Grace",
+          "methods": [],
+          "properties": [
+            "fret",
+            "duration",
+            "dynamic",
+            "transition",
+            "on_beat",
+            "dead"
+          ],
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "Xml",
+          "methods": [
+            "start",
+            "open",
+            "close",
+            "empty",
+            "leaf"
+          ],
+          "properties": [],
+          "exported": false,
+          "lineCount": 1
+        }
+      ],
+      "imports": [
+        {
+          "source": "std::collections",
+          "specifiers": [
+            "HashMap"
+          ]
+        },
+        {
+          "source": "oxiguitar_model",
+          "specifiers": [
+            "Bar",
+            "Beat",
+            "BeatKind",
+            "BeatTechnique",
+            "Bend",
+            "ChordDiagram",
+            "Clef",
+            "Duration",
+            "Fade",
+            "GraceKind",
+            "Harmonic",
+            "KeyMode",
+            "MasterBar",
+            "Note",
+            "NotePlace",
+            "NoteValue",
+            "Ratio",
+            "Score",
+            "Slide",
+            "Staff",
+            "StrokeDirection",
+            "Track",
+            "TripletFeel",
+            "Vibrato"
+          ]
+        },
+        {
+          "source": "crate",
+          "specifiers": [
+            "container"
+          ]
+        },
+        {
+          "source": "crate::log",
+          "specifiers": [
+            "Log",
+            "place"
+          ]
+        },
+        {
+          "source": "crate::read",
+          "specifiers": [
+            "DATE"
+          ]
+        },
+        {
+          "source": "crate",
+          "specifiers": [
+            "spell"
+          ]
+        },
+        {
+          "source": "crate",
+          "specifiers": [
+            "tg"
+          ]
+        }
+      ],
+      "exports": [
+        "write"
+      ],
+      "totalLines": 1205,
+      "hasStructuralAnalysis": true
+    },
+    "tests/contract.rs": {
+      "filePath": "tests/contract.rs",
+      "contentHash": "127e711d0d4884942d139a23f39a0f46c505bb6613ef41ca8423502fc44e9315",
+      "functions": [
+        {
+          "name": "the_plugin_file_keeps_the_contract",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "its_signature_recognises_tuxguitar_2_files_only",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 25
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "std::path",
+          "specifiers": [
+            "Path"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 49,
+      "hasStructuralAnalysis": true
+    },
+    "tests/corpus.rs": {
+      "filePath": "tests/corpus.rs",
+      "contentHash": "7b624198a45b6b745faf867771acb485a50605be8bf2de1f1bb6b9fd15831d6a",
+      "functions": [
+        {
+          "name": "is_tuxguitar",
+          "owner": "",
+          "params": [
+            "data"
+          ],
+          "returnType": "bool",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "read",
+          "owner": "",
+          "params": [
+            "data",
+            "what"
+          ],
+          "returnType": "Result<Score, String>",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "write",
+          "owner": "",
+          "params": [
+            "score",
+            "what"
+          ],
+          "returnType": "Result<(Vec<u8>, usize), String>",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "round_trip",
+          "owner": "",
+          "params": [
+            "data"
+          ],
+          "returnType": "Result<Outcome, String>",
+          "exported": false,
+          "lineCount": 22
+        },
+        {
+          "name": "every_corpus_tuxguitar_file_round_trips",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "tuxguitar_files_are_recognised_by_their_contents",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 9
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "std::path",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "corpus",
+          "specifiers": [
+            "Outcome"
+          ]
+        },
+        {
+          "source": "oxiguitar_model",
+          "specifiers": [
+            "Score",
+            "wire"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 82,
+      "hasStructuralAnalysis": true
+    },
+    "tests/read_write.rs": {
+      "filePath": "tests/read_write.rs",
+      "contentHash": "e9973592abff7f95e2e16dd5ba77928be7f3b836b430dbeb24e29fecdf961241",
+      "functions": [
+        {
+          "name": "fixture",
+          "owner": "",
+          "params": [
+            "path"
+          ],
+          "returnType": "Vec<u8>",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "read",
+          "owner": "",
+          "params": [
+            "data"
+          ],
+          "returnType": "Score",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "write",
+          "owner": "",
+          "params": [
+            "score"
+          ],
+          "returnType": "(Vec<u8>, Vec<oxiguitar_plugin::LogEntry>)",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "tuxguitars_files_round_trip",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 21
+        },
+        {
+          "name": "what_is_written_validates_against_tuxguitars_schema",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 38
+        },
+        {
+          "name": "our_fixture_round_trips",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 7
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "std::path",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "oxiguitar_model",
+          "specifiers": [
+            "Score",
+            "wire"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 105,
+      "hasStructuralAnalysis": true
+    },
+    "tests/suite.json": {
+      "filePath": "tests/suite.json",
+      "contentHash": "2ee4ca137d6115bdcd65524aafb4e9aa26441793ed92c4225317c14385cf035b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 11,
+      "hasStructuralAnalysis": false
+    },
+    "tests/support/corpus.rs": {
+      "filePath": "tests/support/corpus.rs",
+      "contentHash": "87055925e7288c256453139a6e80003504c1d7e05f379e063b862e2df4a1f9ac",
+      "functions": [
+        {
+          "name": "folder",
+          "owner": "",
+          "params": [
+            "fallback"
+          ],
+          "returnType": "Option<PathBuf>",
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "files",
+          "owner": "",
+          "params": [
+            "dir"
+          ],
+          "returnType": "Vec<PathBuf>",
+          "exported": true,
+          "lineCount": 26
+        },
+        {
+          "name": "check",
+          "owner": "",
+          "params": [
+            "name",
+            "fallback",
+            "check"
+          ],
+          "exported": true,
+          "lineCount": 62
+        },
+        {
+          "name": "report",
+          "owner": "",
+          "params": [
+            "name",
+            "dir",
+            "checked",
+            "passed",
+            "not_taken",
+            "failures"
+          ],
+          "exported": false,
+          "lineCount": 43
+        },
+        {
+          "name": "json",
+          "owner": "",
+          "params": [
+            "s"
+          ],
+          "returnType": "String",
+          "exported": false,
+          "lineCount": 17
+        }
+      ],
+      "classes": [
+        {
+          "name": "Outcome",
+          "methods": [],
+          "properties": [
+            "Passed",
+            "NotTaken"
+          ],
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "imports": [
+        {
+          "source": "std::panic",
+          "specifiers": [
+            "AssertUnwindSafe",
+            "catch_unwind"
+          ]
+        },
+        {
+          "source": "std::path",
+          "specifiers": [
+            "Path",
+            "PathBuf"
+          ]
+        }
+      ],
+      "exports": [
+        "folder",
+        "files",
+        "Outcome",
+        "check"
+      ],
+      "totalLines": 212,
+      "hasStructuralAnalysis": true
+    },
+    "tests/tuxguitar_files.rs": {
+      "filePath": "tests/tuxguitar_files.rs",
+      "contentHash": "5009c5cb4eb0e85a2cbd03ae4966de66178ccb0db067a38ad33599a358f65777",
+      "functions": [
+        {
+          "name": "fixture",
+          "owner": "",
+          "params": [
+            "name"
+          ],
+          "returnType": "Vec<u8>",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "read",
+          "owner": "",
+          "params": [
+            "data"
+          ],
+          "returnType": "(Score, Vec<LogEntry>)",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "tg",
+          "owner": "",
+          "params": [
+            "xml"
+          ],
+          "returnType": "Vec<u8>",
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "r",
+          "owner": "",
+          "params": [
+            "n",
+            "d"
+          ],
+          "returnType": "Ratio",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "logged",
+          "owner": "",
+          "params": [
+            "log",
+            "text"
+          ],
+          "returnType": "bool",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "test_20_reads_as_tuxguitar_says",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 123
+        },
+        {
+          "name": "reference_20_reads_as_tuxguitar_says",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 116
+        },
+        {
+          "name": "the_files_tuxguitar_refuses_are_refused",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "a_newer_minor_version_reads_with_a_note",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "every_2x_file_reads",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 18
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "std::io",
+          "specifiers": [
+            "Write"
+          ]
+        },
+        {
+          "source": "std::path",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "oxiguitar_model",
+          "specifiers": [
+            "Accent",
+            "BeatKind",
+            "BeatTechnique",
+            "Clef",
+            "Dynamic",
+            "Fade",
+            "GraceKind",
+            "Harmonic",
+            "NotePlace",
+            "NoteValue",
+            "Pitch",
+            "Ratio",
+            "Score",
+            "Slide",
+            "StrokeDirection",
+            "TripletFeel",
+            "Tuplet",
+            "Vibrato",
+            "wire"
+          ]
+        },
+        {
+          "source": "oxiguitar_plugin",
+          "specifiers": [
+            "Level",
+            "LogEntry"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 340,
+      "hasStructuralAnalysis": true
+    }
+  }
+}
