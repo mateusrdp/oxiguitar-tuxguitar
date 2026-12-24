@@ -12,7 +12,7 @@ Status: built (session 39, 9 Nov 2026): the reader, the writer, their tests and 
 
 ## Recognising the files
 
-Interface 1.7's tests suffice, so the plugin needs no core change:
+The interface's signature tests suffice, so the plugin needs no core change:
 
 - **2.x**: a ZIP holding `version.txt` and `content.xml`. A signature names one ZIP member, so `{"zip_member": "version.txt"}`, and the reader checks the rest. Other members are ignored (TuxGuitar refuses such a file, as its `invalidContent.tg` test shows; nothing in them would be read, so OxiGuitar reads the song). `version.txt` is one line, `TuxGuitar_file_format MAJOR.MINOR` (with or without a newline): major 2 is read, a newer minor is read with a note in the log (TuxGuitar does the same), another major is refused with a message naming the version.
 - The binary 1.x form (a length byte, then `TuxGuitar File Format - 1.N` in UTF-16BE; 0.7 and 0.8 say `TG_DEVEL-…`) is not claimed.
@@ -45,4 +45,4 @@ The 2.0 form as TuxGuitar 2 writes it (`src/write.rs`): `version.txt` (`TuxGuita
 
 ## Building it
 
-From the MIDI file plugin's repository (START-HERE, "A new format plugin"): `.github/workflows/{ci,fuzz,release,publish}.yml`, `build-oxp.sh` (`NAME=tuxguitar`, `LIBRARY=oxiguitar_tuxguitar_plugin`), `fuzz/`, `src/log.rs`, `tests/contract.rs`; Cargo.toml and manifest.json at 0.0.0, interface 1.7 (score version 2, so the palette's marks are named as losses rather than dropped silently); a README with a picture of our fixture; then a line in oxiguitar-packages' `repositories.txt`, and the core's manual (official-plugins.md, opening.md) and ROADMAP.
+From the MIDI file plugin's repository (START-HERE, "A new format plugin"): `.github/workflows/{ci,fuzz,release,publish}.yml`, `build-oxp.sh` (`NAME=tuxguitar`, `LIBRARY=oxiguitar_tuxguitar_plugin`), `fuzz/`, `src/log.rs`, `tests/contract.rs`; Cargo.toml and manifest.json at 0.0.0; a README with a picture of our fixture; then a line in oxiguitar-packages' `repositories.txt`, and the core's manual (official-plugins.md, opening.md) and ROADMAP.
